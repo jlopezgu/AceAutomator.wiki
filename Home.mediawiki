@@ -6,7 +6,7 @@ And there is one separate BKM for each tested Linux distribution. Look into belo
 
 {| class "wikitable"
 |-
-!Distro!!Normal!!HA
+!Distro!!Normal
 |-
 |RHEL7     || [[OAT v2.3 RHEL7]]
 |-
