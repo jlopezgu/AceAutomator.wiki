@@ -1,0 +1,16 @@
+The BKMs are divided into two major categories:
+* normal: describe normal deployment without high availability support.
+* HA: describe deployment with high availability support.
+
+And there is one separate BKM for each tested Linux distribution. Look into below table to find out which BKM doc you should refer to.
+
+{| class "wikitable"
+|-
+!Distro!!Normal!!HA
+|-
+|RHEL7     || [[OAT v2.3 RHEL7]]
+|-
+|Ubuntu14.04.1 || [[OAT v2.3 Ubuntu14.04.1]]
+|}
+
+'''Note''': the BKM for Fedora21 is only a workaround process by far, build & deployment in Fedora21 still need improvement.
