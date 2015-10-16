@@ -12,5 +12,3 @@ And there is one separate BKM for each tested Linux distribution. Look into belo
 |-
 |Ubuntu14.04.1 || [[OAT v2.3 Ubuntu14.04.1]]
 |}
-
-'''Note''': the BKM for Fedora21 is only a workaround process by far, build & deployment in Fedora21 still need improvement.
