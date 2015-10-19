@@ -1,5 +1,4 @@
-The BKMs are divided into two major categories:
-* normal: describe normal deployment without high availability support.
+The BKMs  describe normal deployment without high availability support.
 
 And there is one separate BKM for each tested Linux distribution. Look into below table to find out which BKM doc you should refer to.
 
