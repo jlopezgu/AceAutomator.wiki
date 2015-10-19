@@ -337,6 +337,8 @@ On the client side,
 * Install the tagent on the client
  # ./ TrustAgentLinuxInstaller-2.3.bin
 
+==Provisioning asset tag ==
+
 ==Examples ==
 
 At least OEM, OS, MLE, and HOST information should be added to Attestation Server’s White List database. You can open the following two links to add a trusted host. 
