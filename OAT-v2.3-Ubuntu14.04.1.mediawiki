@@ -337,7 +337,13 @@ On the client side,
 * Install the tagent on the client
  # ./ TrustAgentLinuxInstaller-2.3.bin
 
-==Provisioning asset tag ==
+==Asset tag client installation ==
+
+On the client side,
+* Move to the tagent directory.
+# cd /var/tpa
+* Run the tpa script.
+# ./tpa.sh
 
 ==Examples ==
 
