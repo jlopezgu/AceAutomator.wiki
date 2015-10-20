@@ -221,55 +221,12 @@ After deploying it, you should manually restart tomcat service by running:
  # chown -R tomcat7:tomcat7 /var/opt/intel/aikverifyhome/
 
 ==Attestation Client Installation ==
-===Firewall configuration ===
-Make sure TCP port 9999, 9998 are not blocked by firewall.
- # ufw allow 9999
- # ufw allow 9998
-
-===Install Required Packages ===
-Install packages listed below: 
- # apt-get install openjdk-7-jdk
- # apt-get install make g++
- # apt-get install wget
-
 ===Enable Intel® TXT in BIOS ===
 Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example for HP8300 system: 
 * Power on, ESC key -> Startup Menu -> Computer Setup(F10)
 * Security->Setup Password, set setup password as xxxxxx then F10 save it.
 * Security->System Security, enable vtx/vtd/Embeded Security Device/Trusted Execution Technology, F10 save it.
 * File->Save Changes and Exit.
-
-===JDK Configuration ===
-Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: 
- security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
-
-===Start Agent Service in General Client ===
-If you install client package before, you should uninstall it. 
- # /etc/init.d/tagent uninstall (uninstall service)
- # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
-You just need run the bin file located in $HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin. After installed the bin package, you should make sure tagent service is running. If it is inactive, you must manually start it. 
- # cd $HOME
- # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
- # ./TrustAgentLinuxInstaller-2.3.bin
- # service  tagent  status (check service)
- # service  tagent  start (start service)
-Note: When to run the bin package, it will prompt to type the download username and password, you can get the two values from /etc/intel/cloudsecurity/PrivacyCA.properties on server side. <br>
-If you want to install automatic, you should do below.
- # cd $HOME
- # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
- # scp <server ip>:$HOME/OpenAttestation/deploy/tagent_auto_install.sh .
- # bash tagent_auto_install.sh --bin_path <Path to TrustAgentLinuxInstaller-*.bin> --ip <IP of oatserver> --port <PORT of oatserver> --pca_user <PCA User name> --pca_passwd <PCA passwd> --tpm_passwd <TPM passwd>
-
-Example:
- # bash tagent_auto_install.sh --bin_path $HOME/TrustAgentLinuxInstaller-2.3.bin --ip 192.168.122.95 --port 8181 --pca_user admin --pca_passwd p2 --tpm_passwd 1111111111111111
-Note: If TPM's ownership has been taken, please run "/usr/local/bin/tagent fixek”   or “/etc/init.d/tagent fixek" to forcibly generate EC. 
-
-===Start Agent Service in XenServer Client ===
-The only thing that needs to be installed on the XenServer to make it work is the [http://downloadns.citrix.com.edgesuite.net/akdlm/8161/XenServer-6.2-measured-boot.iso XenServer-6.2-measured-boot.iso] 
- # mkdir /mnt/xenserver –p
- # mount -o loop XenServer-6.2-measured-boot.iso /mnt/xenserver/
- # cd /mnt/xenserver/
- # ./install.sh
 
 ===How to Reset the Client TPM Password===
 * Uninstall or disable the tagent on boot up otherwise it would take ownership automatically on startup.
@@ -302,6 +259,49 @@ On the client side,
  # service tagent uninstall
 * Install the tagent on the client
  # ./ TrustAgentLinuxInstaller-2.3.bin
+
+===Firewall configuration ===
+Make sure TCP port 9999, 9998 are not blocked by firewall.
+ # ufw allow 9999
+ # ufw allow 9998
+
+===Install Required Packages ===
+Install packages listed below: 
+ # apt-get install openjdk-7-jdk
+ # apt-get install make g++
+ # apt-get install wget
+
+===JDK Configuration ===
+Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: 
+ security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
+
+===Start Agent Service in General Client ===
+If you install client package before, you should uninstall it. 
+ # /etc/init.d/tagent uninstall (uninstall service)
+ # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
+You just need run the bin file located in $HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin. After installed the bin package, you should make sure tagent service is running. If it is inactive, you must manually start it. 
+ # cd $HOME
+ # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
+ # ./TrustAgentLinuxInstaller-2.3.bin
+ # service  tagent  status (check service)
+ # service  tagent  start (start service)
+Note: When to run the bin package, it will prompt to type the download username and password, you can get the two values from /etc/intel/cloudsecurity/PrivacyCA.properties on server side. <br>
+If you want to install automatic, you should do below.
+ # cd $HOME
+ # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
+ # scp <server ip>:$HOME/OpenAttestation/deploy/tagent_auto_install.sh .
+ # bash tagent_auto_install.sh --bin_path <Path to TrustAgentLinuxInstaller-*.bin> --ip <IP of oatserver> --port <PORT of oatserver> --pca_user <PCA User name> --pca_passwd <PCA passwd> --tpm_passwd <TPM passwd>
+
+Example:
+ # bash tagent_auto_install.sh --bin_path $HOME/TrustAgentLinuxInstaller-2.3.bin --ip 192.168.122.95 --port 8181 --pca_user admin --pca_passwd p2 --tpm_passwd 1111111111111111
+Note: If TPM's ownership has been taken, please run "/usr/local/bin/tagent fixek”   or “/etc/init.d/tagent fixek" to forcibly generate EC. 
+
+===Start Agent Service in XenServer Client ===
+The only thing that needs to be installed on the XenServer to make it work is the [http://downloadns.citrix.com.edgesuite.net/akdlm/8161/XenServer-6.2-measured-boot.iso XenServer-6.2-measured-boot.iso] 
+ # mkdir /mnt/xenserver –p
+ # mount -o loop XenServer-6.2-measured-boot.iso /mnt/xenserver/
+ # cd /mnt/xenserver/
+ # ./install.sh
 
 ==Asset tag client installation ==
 
