@@ -193,26 +193,15 @@ The following commands will create a keystore portal.jks, which is used for secu
  # cd /etc/intel/cloudsecurity
  # keytool -genkey -alias admin -keyalg RSA -keysize 2048 -keystore portal.jks -storepass password -dname "CN=Portal User, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -keypass password
  # keytool -importcert -file saml.crt -keystore portal.jks -storepass password -alias "mtwilson (saml)"
- # keytool -importcert -file $GLASSFISH/domains/domain1/config/ssl.<server ip>.crt -keystore portal.jks -storepass password -alias "mtwilson (ssl)"
-Note: For the last command of this section, replace the ssl certification directory with the corresponding directory in tomcat if using tomcat as the web container, "$TOMCAT_HOME/Certificate" for example. 
+ # keytool -importcert -file $TOMCAT_HOME/Certificate/ssl.<server ip>.crt -keystore keystore.jks -storepass password -alias "mtwilson (ssl)"
 
 ====Create oVirt Signing Key {optional} ====
 Here you will create the ovirt.jks file used for secure communicating with oVirt, this is an optional step is only needed in oVirt environment. The default password is “password”, you can change the value. Follow the following commands to generate the ovirt.jks: 
  # cd /etc/intel/cloudsecurity
  # keytool -genkey -alias ovirtssl -keyalg RSA  -keysize 2048 -keystore ovirt.jks -storepass password -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650  -keypass password
- # keytool -importcert -file $GLASSFISH/domains/domain1/config/ssl.<server ip>.crt -keystore ovirt.jks -storepass password  -alias "attestation server"
+ # keytool -importcert -file /var/lib/tomcat7/Certificate/ssl.<server ip>.crt -keystore ovirt.jks -storepass password  -alias "attestation server"
 
-====SSL Configuration ====
-You need configure ciphers for SSL protocol, follow these steps to add suitable ciphers: 
-* Login glassfish web portal, suggestion to login via localhost, for example, http://*.*.*.*:4848/common/index.jsf
-* Browse to Configuration > server-config > Network Config > Protocols > http-listener-2. 
-* Click on the “SSL” tab, add follow ciphers: 
-
-TLS_ECDH_anon_WITH_AES_256_CBC_SHA, TLS_ECDH_anon_WITH_AES_128_CBC_SHA, TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_RSA_WITH_AES_256_CBC_SHA, TLS_ECDH_RSA_WITH_AES_128_CBC_SHA, TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA 
-* Click “Save.”
-* restart domain 
- # /usr/share/glassfish3/glassfish/bin/asadmin restart-domain
-If using tomcat as the web container, please modify tomcat configuration file by executing follow shell scripts: 
+Please modify tomcat configuration file by executing follow shell scripts: 
  sed -i "s/ <\/Service>/<Connector port=\"8181\" minSpareThreads=\"5\" maxSpareThreads=\"75\" enableLookups=\"false\" disableUploadTimeout=\"true\" acceptCount=\"100\" maxThreads=\"200\" scheme=\"https\" secure=\"true\" SSLEnabled=\"true\" clientAuth=\"want\" sslProtocol=\"TLS\" ciphers=\"TLS_ECDH_anon_WITH_AES_256_CBC_SHA, TLS_ECDH_anon_WITH_AES_128_CBC_SHA, TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_RSA_WITH_AES_256_CBC_SHA, TLS_ECDH_RSA_WITH_AES_128_CBC_SHA, TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA\" keystoreFile=\"Certificate\/keystore.jks\" keystorePass=\"changeit\" truststoreFile=\"Certificate\/keystore.jks\" truststorePass=\"changeit\" \/><\/Service>/g" $TOMCAT_HOME/conf/server.xml
 
 Note: the password "changeit" should be consistent with tomcat password from "Create Attestation Server Certificate" 
@@ -220,17 +209,7 @@ Note: the password "changeit" should be consistent with tomcat password from "Cr
 ====Deploy The Web Services ====
 Deploying the compiled web services is very easy. <br>
 
-In case of using glassfish as web container, you need to copy the compiled war package to $GLASSFISH_HOME/domains/domain1/autodeploy directory in following order (suppose the build server and attestation server is the same host). 
- # cd $GLASSFISH_HOME/domains/domain1/autodeploy
- # cp $HOME/OpenAttestation/trust-agent/HisPrivacyCAWebServices2/target/HisPrivacyCAWebServices2.war HisPrivacyCAWebServices2.war
- # cp $HOME/OpenAttestation/services/WLMService/target/WLMService-2.3-core.war WLMService.war
- # cp $HOME/OpenAttestation/portals/WhiteListPortal/target/WhiteListPortal-2.3-core.war WhiteListPortal.war
- # cp $HOME/OpenAttestation/services/AttestationService/target/AttestationService-2.3-core.war AttestationService.war
- # cp $HOME/OpenAttestation/portals/TrustDashBoard/target/TrustDashBoard-2.3-core.war TrustDashBoard.war
-After deploying it, you should manually restart glassfish by running: 
- /usr/share/glassfish3/glassfish/bin/asadmin restart-domain
-
-In case of using tomcat as web container, you need to copy the compiled war package to $TOMCAT_HOME/webapps directory in following order (suppose the build server and attestation server is the same host). 
+You need to copy the compiled war package to $TOMCAT_HOME/webapps directory in following order (suppose the build server and attestation server is the same host). 
  # cd $TOMCAT_HOME/webapps
  # cp $HOME/OpenAttestation/trust-agent/HisPrivacyCAWebServices2/target/HisPrivacyCAWebServices2.war HisPrivacyCAWebServices2.war
  # cp $HOME/OpenAttestation/services/WLMService/target/WLMService-2.3-core.war WLMService.war
@@ -238,8 +217,8 @@ In case of using tomcat as web container, you need to copy the compiled war pack
  # cp $HOME/OpenAttestation/services/AttestationService/target/AttestationService-2.3-core.war AttestationService.war
  # cp $HOME/OpenAttestation/portals/TrustDashBoard/target/TrustDashBoard-2.3-core.war TrustDashBoard.war
 After deploying it, you should manually restart tomcat service by running: 
- # service tomcat6 restart
- # chown -R tomcat6:tomcat6 /var/opt/intel/aikverifyhome/
+ # service tomcat7 restart
+ # chown -R tomcat7:tomcat7 /var/opt/intel/aikverifyhome/
 
 ==Attestation Client Installation ==
 ===Firewall configuration ===
@@ -263,10 +242,6 @@ Client system must have TPM 1.2 compliant device with driver installed, and TPM/
 ===JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: 
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
-Besides, copy corresponding jars to $JAVA_HOME/jre/lib/security to support the provider. Download these jars from Oracle website [http://www.oracle.com/technetwork/java/javase/downloads/jce-6-download-429243.html jce-6-download]. 
- # unzip jce_policy-6.zip
- # cp jce/*.jar  JAVA_HOME/jre/lib/security
-Notes: Some JDK, especially openJDK 1.6 haven't integrated with bouncy castle, so you need copy the binary of bouncy castle, in some case named as "bcprov-jdk*.jar" to this directory:$JAVA_HOME/lib/ext 
 
 ===Start Agent Service in General Client ===
 If you install client package before, you should uninstall it. 
