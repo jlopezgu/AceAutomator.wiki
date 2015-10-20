@@ -28,12 +28,6 @@ If you plan to use XenServer feature, you need download [http://downloadns.citri
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: 
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
-Besides, if you are using jdk6 and previous, pls copy corresponding jars to $JAVA_HOME/jre/lib/security to support the provider. Download these jars from Oracle website [http://www.oracle.com/technetwork/java/javase/downloads/jce-6-download-429243.html jce-6-download]. 
- # unzip jce_policy-6.zip
- # cp jce/*.jar  JAVA_HOME/jre/lib/security
-
-Notes: Some JDK, especially openJDK 1.6 haven't integrated with bouncy castle, so you need copy the binary of bouncy castle, in some case named as "bcprov-jdk*.jar" to this directory:$JAVA_HOME/lib/ext, you can download Bouncy Castle provider from here [http://www.bouncycastle.org/latest_releases.html Bouncy Castle]. 
-
 ===Build Source Code===
 Open Attestation 2.3 uses maven tool to build source code. Run the following commands to build the source code, if the code is built behind the firewall, you need explicitly adjust "settings.xml" to add proxy for maven. 
 * add proxy for maven in the maven conf file ~/.m2/settings.xml
@@ -58,7 +52,7 @@ If you want skip our test cases, you can use this command:
 
 ==Attestation Server Installation==
 ===System Requirement===
-So far, the server installation has been verified on Ubuntu14.04 .1. 
+So far, the server installation has been verified on Ubuntu14.04.1. 
 
 ===Firewall configuration===
 Make sure TCP port 8181, 8080 are not blocked by firewall.
@@ -73,9 +67,8 @@ Install packages listed below:
  # apt-get install gcc unzip
 
 Also install the following packages: 
-* Database system: MySQL 5.0 / MariaDB or later, or PostgreSQL 
-* Java web application container: Glassfish 3.0 or later, or Tomcat 6.0 or later. 
-Notes: You should install tomcat6 on ubuntu .
+* Database system: MySQL 5.0 / MariaDB or later
+* Java web application container:Tomcat 7.0 or later. 
 
 ===Deploy===
  # cd $HOME/OpenAttestation/deploy
@@ -83,10 +76,8 @@ Notes: You should install tomcat6 on ubuntu .
 Note: If you want deploy the server manually, see below.
 
 ====Web Container Configuration====
-Attestation requires glassfish version 3.0, or tomcat 6.0 or later. <br>
+Attestation requires tomcat 7.0 or later. <br>
 Attestation needs install Jackson library into the web container’s endorsed modules directory. These libraries’ version must be 1.9 or later, you can find them from $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib after building the attestation. <br>
-If you use glassfish as the web container, you need copy these jars to GLASSFISH_HOME/modules. Do like this:
- cp $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib/jackson*.jar $GLASSFISH_HOME/modules
 
 ====Database Initialization ====
 Execute following commands to create database schema: 
@@ -172,7 +163,7 @@ Attestation service must use “aikqverify” program, so you need to compile an
  # make
  # make install
 
-Besides, you need to make sure glassfish or tomcat have the write permission for the directory of "/var/opt/intel/aikverifyhome/data". 
+Besides, you need to make sure tomcat have the write permission for the directory of "/var/opt/intel/aikverifyhome/data". 
 
 ====Create SAML Signing Key ====
 In this section, you will create a keystore SAML.jks with a signing private key, and this private key must be protected by a password.<br>
@@ -195,7 +186,7 @@ In case using tomcat as web container, please create a directory named "Certific
  # keytool -genkey -alias s1as -keyalg RSA -keysize 2048 -keystore keystore.jks -storepass changeit -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -ext san=IP:<server ip> -keypass changeit
  # keytool -exportcert -alias s1as -keystore keystore.jks -storepass changeit -file ssl.<server ip>.crt
 Notes: 
-* please use keytool from "openjdk-7-jre-headless" to generate keystore.jks as keytool from "openjdk-6-jre-headless" doesnot support extension parameter provided in the above command.
+* please use keytool from "openjdk-7-jre-headless" to generate keystore.jks as keytool from "openjdk-7-jre-headless" doesnot support extension parameter provided in the above command.
 
 ====Create Portal Signing Key ====
 The following commands will create a keystore portal.jks, which is used for secure connection between Whitelist Portal and Trust Dashboard, and between Whitelist Service and Attestation Service. The "password" should be consistent with mtwilson.tdbp.keystore.password and mtwilson.wlmp.keystore.password from trust-dashboard.properties and whitelist-portal.properties. 
