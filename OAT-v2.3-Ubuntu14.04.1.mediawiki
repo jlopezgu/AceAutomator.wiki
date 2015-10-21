@@ -67,7 +67,7 @@ Install packages listed below:
  # apt-get install gcc unzip
 
 Also install the following packages: 
-* Database system: MySQL 5.0 / MariaDB or later
+* Database system: MySQL 5.6.19
 * Java web application container:Tomcat 7.0 or later. 
 
 ===Deploy===
