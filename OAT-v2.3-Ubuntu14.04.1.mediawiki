@@ -65,18 +65,10 @@ Install packages listed below:
  # apt-get install openssl
  # apt-get install libssl-dev
  # apt-get install gcc unzip
- # apt-get install kvm qemu-kvm libvirt-bin virtinst bridge-utils virt-manager
- # apt-get install tboot
 
 Also install the following packages: 
 * Database system: MySQL 5.6.19
 * Java web application container:Tomcat 7.0 or later. 
-
-To ensure kvm is correctly installed run "virsh version" and you should get somthing like this:
- # Compiled against library: libvirt 1.2.2
- # Using library: libvirt 1.2.2
- # Using API: QEMU 1.2.2
- # Running hypervisor: QEMU 2.0.0
 
 ===Deploy===
  # cd $HOME/OpenAttestation/deploy
@@ -278,6 +270,15 @@ Install packages listed below:
  # apt-get install openjdk-7-jdk
  # apt-get install make g++
  # apt-get install wget
+ # apt-get install kvm qemu-kvm libvirt-bin virtinst bridge-utils virt-manager
+ # apt-get install tboot
+
+To ensure kvm is correctly installed run "virsh version" and you should get somthing like this:
+ # Compiled against library: libvirt 1.2.2
+ # Using library: libvirt 1.2.2
+ # Using API: QEMU 1.2.2
+ # Running hypervisor: QEMU 2.0.0
+
 
 ===JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: 
