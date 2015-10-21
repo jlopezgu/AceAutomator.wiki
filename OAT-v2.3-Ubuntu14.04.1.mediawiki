@@ -271,7 +271,7 @@ Install packages listed below:
  # apt-get install make g++
  # apt-get install wget
  # apt-get install kvm qemu-kvm libvirt-bin virtinst bridge-utils virt-manager
- # apt-get install tboot
+ # apt-get install -y tboot
 
 To ensure kvm is correctly installed run "virsh version" and you should get somthing like this:
  # Compiled against library: libvirt 1.2.2
@@ -279,6 +279,28 @@ To ensure kvm is correctly installed run "virsh version" and you should get somt
  # Using API: QEMU 1.2.2
  # Running hypervisor: QEMU 2.0.0
 
+===Updating GRUB2 menu ===
+You can also change the grub default boot entry from the command line without having to install any additional tool. This won't change the order in the list but it will allow a different OS to boot by default, which sounds like what you may want anyway.
+First, make a backup copy of /etc/default/grub. In case something goes wrong, you can easily revert to the known-good copy:
+ sudo cp /etc/default/grub /etc/default/grub.bak
+Then edit the file using vim or the text editor of your choice:
+ sudo vim /etc/default/grub
+Find the line that contains
+ GRUB_DEFAULT=0
+And set it to
+ GRUB_DEFAULT=x
+Where x is the index of grub menu item to which you would like to boot to by default. Note that the menu items are zero-indexed. That means that the first item in the list is 0 and that the sixth item is actually 5. So to boot to the sixth item in the list, the line would read:
+ GRUB_DEFAULT=5
+If you forgot the order of the items, take a look at /boot/grub/grub.cfg. Each menu entry is specified by a line of type:
+ menuentry 'Ubuntu' [options] {
+You can also chose the default by the name instead of index, e.g.:
+ GRUB_DEFAULT='Ubuntu'
+If there was a menuentry 'Ubuntu' line on /boot/grub/grub.cfg. This may be a better method, as it does not depend on the order of the entries, which could change.
+To use a kernel in the "Previous Linux Versions" sub-menu use:
+ GRUB_DEFAULT="2>x"
+Make sure to include the quotations, where x is the placement of the old kernel on the sub-menu (assuming the "Previous Linux Versions" is third on the main list). Remember that the list always begins counting at 0.
+Then build the updated grub menu:
+ sudo update-grub
 
 ===JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: 
