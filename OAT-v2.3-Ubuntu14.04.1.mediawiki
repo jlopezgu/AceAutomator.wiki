@@ -70,11 +70,11 @@ Also install the following packages:
 * Database system: MySQL 5.6.19
 * Java web application container:Tomcat 7.0 or later. 
 
-===Deploy===
+===Automated deploy ===
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_ubuntu.sh--mysql <MySQL passwd of oat server> --ip <IP of oatserver>
-Note: If you want deploy the server manually, see below.
 
+===Manual deploy ===
 ====Web Container Configuration====
 Attestation requires tomcat 7.0 or later. <br>
 Attestation needs install Jackson library into the web container’s endorsed modules directory. These libraries’ version must be 1.9 or later, you can find them from $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib after building the attestation. <br>
@@ -246,7 +246,8 @@ Install packages listed below:
  # apt-get install make g++
  # apt-get install wget
  # apt-get install kvm qemu-kvm libvirt-bin virtinst bridge-utils virt-manager
- # apt-get install -y tboot
+ # apt-get install tboot
+ # apt-get install dialog
 
 To ensure kvm is correctly installed run "virsh version" and you should get somthing like this:
  # Compiled against library: libvirt 1.2.2
@@ -255,6 +256,7 @@ To ensure kvm is correctly installed run "virsh version" and you should get somt
  # Running hypervisor: QEMU 2.0.0
 
 ===Updating GRUB2 menu ===
+
 Run the next command to update grub:
  sudo update-grub
 
