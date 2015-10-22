@@ -87,7 +87,7 @@ Execute following commands to create database schema:
 ====Create Configuration Files ====
 We need to create some configuration files used by the later setup process. These configuration files include mtwilson.properties, privacyca-client.properties, PrivacyCA.properties, attestation-service.properties, trust-dashboard.properties and whitelist-portal.properties. 
  # mkdir -p /etc/intel/cloudsecurity
- # chown -R tomcat:tomcat /etc/intel  (take "tomcat" for example, you should make sure tomcat or glassfish have the permission on this folder)
+ # chown -R tomcat:tomcat /etc/intel  (take "tomcat" for example, you should make sure tomcat have the permission on this folder)
  # cd /etc/intel/cloudsecurity
  # nano /etc/intel/cloudsecurity/mtwilson.properties
  mtwilson.api.baseurl=https://<server ip>:8181
