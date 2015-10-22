@@ -403,11 +403,11 @@ These are examples for each case:
  <selections xmlns="urn:mtwilson-tag-selection">
  <default>
  <selection>
- <subject><ip>10.1.70.26</ip></subject>
- <attribute oid="2.5.4.789.1"><text>UbuCountry=Mexico</text></attribute>
- <attribute oid="2.5.4.789.1"><text>UbuState=Jalisco</text></attribute>
- <attribute oid="2.5.4.789.1"><text>UbuZipCode=12345</text></attribute>
- <attribute oid="2.5.4.789.1"><text>UbuBuilding=ZPN2</text></attribute>
+ <subject><ip>10.1.1.2</ip></subject>
+ <attribute oid="2.5.4.789.1"><text>Country=CountryName</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>State=StateName</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>ZipCode=12345</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>Building=Building1</text></attribute>
  </selection>
  </default>
  </selections>
@@ -416,10 +416,10 @@ These are examples for each case:
  <selections xmlns="urn:mtwilson-tag-selection">
  <default>
  <selection>
- <subject><ip>10.1.71.91</ip></subject>
- <subject><ip>10.1.70.26</ip></subject>
+ <subject><ip>10.1.1.2</ip></subject>
+ <subject><ip>10.1.1.3</ip></subject>
  <attribute oid="2.5.4.789.1"><text>tagval=multiplehost</text></attribute>
- <attribute oid="2.5.4.789.1"><text>tagval=ipaddressonly</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval=ipaddress</text></attribute>
  <attribute oid="2.5.4.789.1"><text>tagval=tag value with space</text></attribute>
  <attribute oid="2.5.4.789.1"><text>tagval=tag_value_with_out_spaces_multiplehost</text></attribute>
  </selection>
@@ -430,8 +430,8 @@ These are examples for each case:
  <selections xmlns="urn:mtwilson-tag-selection">
  <default>
  <selection>
- <subject><uuid>004B840C-F052-E411-906E-0012795D96DD</uuid></subject>
- <attribute oid="2.5.4.789.1"><text>tagval=singlehostonly</text></attribute>
+ <subject><uuid>00000000-0000-0000-0000-000000000000</uuid></subject>
+ <attribute oid="2.5.4.789.1"><text>tagval=singlehost</text></attribute>
  <attribute oid="2.5.4.789.1"><text>tagval2=singlehost71.171</text></attribute>
  <attribute oid="2.5.4.789.1"><text>tagval3=singlehost71.171</text></attribute>
  <attribute oid="2.5.4.789.1"><text>tagval4=SingleHost_only</text></attribute>
@@ -443,10 +443,10 @@ These are examples for each case:
  <selections xmlns="urn:mtwilson-tag-selection">
  <default>
  <selection>
- <subject><uuid>E703FD15-5BD9-E111-A146-001E67577004</uuid></subject>
- <subject><uuid>004B840C-F052-E411-906E-0012795D96DD</uuid></subject>
+ <subject><uuid>00000000-0000-0000-0000-000000000000</uuid></subject>
+ <subject><uuid>00000000-0000-0000-0000-000000000001</uuid></subject>
  <attribute oid="2.5.4.789.1"><text>tagval=multiplehost</text></attribute>
- <attribute oid="2.5.4.789.1"><text>tagval=ipaddressonly</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval=ipaddress</text></attribute>
  <attribute oid="2.5.4.789.1"><text>tagval=tag value with space</text></attribute>
  <attribute oid="2.5.4.789.1"><text>tagval=tag_value_with_out_spaces_multiplehost</text></attribute>
  </selection>
