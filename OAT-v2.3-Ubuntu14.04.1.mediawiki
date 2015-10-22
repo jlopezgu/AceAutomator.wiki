@@ -280,16 +280,18 @@ To ensure kvm is correctly installed run "virsh version" and you should get somt
  # Running hypervisor: QEMU 2.0.0
 
 ===Updating GRUB2 menu ===
-You can also change the grub default boot entry from the command line without having to install any additional tool. This won't change the order in the list but it will allow a different OS to boot by default, which sounds like what you may want anyway.
+Run the next command to update grub:
+ sudo update-grub
+
 First, make a backup copy of /etc/default/grub. In case something goes wrong, you can easily revert to the known-good copy:
- sudo cp /etc/default/grub /etc/default/grub.bak
+ cp /etc/default/grub /etc/default/grub.bak
 Then edit the file using vim or the text editor of your choice:
  sudo vim /etc/default/grub
 Find the line that contains
  GRUB_DEFAULT=0
 And set it to
  GRUB_DEFAULT=x
-Where x is the index of grub menu item to which you would like to boot to by default. Note that the menu items are zero-indexed. That means that the first item in the list is 0 and that the sixth item is actually 5. So to boot to the sixth item in the list, the line would read:
+where x is the index of grub menu item to which you would like to boot to by default. Note that the menu items are zero-indexed. That means that the first item in the list is 0 and that the sixth item is actually 5. So to boot to the sixth item in the list, the line would read:
  GRUB_DEFAULT=5
 If you forgot the order of the items, take a look at /boot/grub/grub.cfg. Each menu entry is specified by a line of type:
  menuentry 'Ubuntu' [options] {
@@ -301,6 +303,49 @@ To use a kernel in the "Previous Linux Versions" sub-menu use:
 Make sure to include the quotations, where x is the placement of the old kernel on the sub-menu (assuming the "Previous Linux Versions" is third on the main list). Remember that the list always begins counting at 0.
 Then build the updated grub menu:
  sudo update-grub
+ Copy from /boot/grub/grub.cfg the section related to tboot 1.8.1 and paste this section into the  /etc/grub.d/40_custom file. 
+ menuentry 'Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
+        savedefault
+        insmod part_msdos
+         insmod ext2
+         set root='hd0,msdos1'
+         if [ x$feature_platform_search_hint = xy ]; then
+           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1  8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         else
+           search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         fi
+         echo    'Loading tboot 1.8.1 ...'
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory
+         echo    'Loading Linux 3.16.0-30-generic ...'
+         module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-   e4fc6670f1bc ro   intel_iommu=on
+         echo    'Loading initial ramdisk ...'
+         module /boot/initrd.img-3.16.0-30-generic /boot/initrd.img-3.16.0-30-generic
+         echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
+         module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
+ }
+
+Find the line related to the multiboot process and add this: measure_nv=true
+After these two changes the /etc/grub.d/40_custom file should look like this:
+ menuentry 'TCB-Protetion Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
+         savedefault
+         insmod part_msdos
+         insmod ext2
+         set root='hd0,msdos1'
+         if [ x$feature_platform_search_hint = xy ]; then
+           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1  8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         else
+           search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         fi
+         echo    'Loading tboot 1.8.1 ...'
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true
+         echo    'Loading Linux 3.16.0-30-generic ...'
+         module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-e4fc6670f1bc ro   intel_iommu=on
+         echo    'Loading initial ramdisk ...'
+         module /boot/initrd.img-3.16.0-30-generic /boot/initrd.img-3.16.0-30-generic
+         echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
+         module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
+ }
+
 
 ===TCG Software Stack installation ===
 Login as root user and install trousers with the next commands:
@@ -346,9 +391,9 @@ The only thing that needs to be installed on the XenServer to make it work is th
 
 On the client side,
 * Move to the tagent directory.
-# cd /var/tpa
+ cd /var/tpa
 * Run the tpa script.
-# ./tpa.sh
+ ./tpa.sh
 
 ==Examples ==
 
