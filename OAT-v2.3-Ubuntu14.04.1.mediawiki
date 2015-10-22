@@ -303,7 +303,7 @@ To use a kernel in the "Previous Linux Versions" sub-menu use:
 Make sure to include the quotations, where x is the placement of the old kernel on the sub-menu (assuming the "Previous Linux Versions" is third on the main list). Remember that the list always begins counting at 0.
 Then build the updated grub menu:
  sudo update-grub
- Copy from /boot/grub/grub.cfg the section related to tboot 1.8.1 and paste this section into the  /etc/grub.d/40_custom file. 
+Copy from /boot/grub/grub.cfg the section related to tboot 1.8.1 and paste this section into the  /etc/grub.d/40_custom file. 
  menuentry 'Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
         savedefault
         insmod part_msdos
