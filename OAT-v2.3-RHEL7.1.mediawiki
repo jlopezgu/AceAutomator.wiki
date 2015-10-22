@@ -460,12 +460,14 @@ Note: You need to define if you are going to use asset tag with the ip of the ho
 ===Steps to asset tag a host: ===
 * On the client side run the tpa script:
  ./var/tpa/tpa.sh
-* Select if the xml file's location where the tags will be read. It can be local or downloaded from a remote server and select the directory or URL.
+* Select if the tag's xml file is local or remote.
+* Select the xml's location.
 * Write the URL of your OAT's server where the endpoints are located, example:
  http://<OAT's server ip>:8080/AttestationService/resources
-* Deploy the downloaded certificate.
+* Deploy the downloaded certificate. This will write the tags converted to sha1 into the nv-ram.
 * Reboot the client to refresh the asset tag status:
  # shutdown -r
+* This will write the nvram sha1 tags into the PCR22.
 
 Note: a certificate can be revoked in the label Asset Tag Management. 
 
