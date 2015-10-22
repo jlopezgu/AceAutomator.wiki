@@ -17,10 +17,6 @@ Note: For RHEL OS, the package ‘makeself’ is missing, you need download the 
 === JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this:
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
-Besides, if you are using jdk6 and previous, pls copy corresponding jars to $JAVA_HOME/jre/lib/security to support the provider. Download these jars from Oracle website [http://www.oracle.com/technetwork/java/javase/downloads/jce-6-download-429243.html jce-6-download].
- # unzip jce_policy-6.zip
- # cp jce/*.jar  JAVA_HOME/jre/lib/security
-Notes: Some JDK, especially openJDK 1.6 haven't integrated with bouncy castle, so you need copy the binary of bouncy castle, in some case named as "bcprov-jdk*.jar" to this directory:$JAVA_HOME/lib/ext, you can download Bouncy Castle provider from here [http://www.bouncycastle.org/latest_releases.html Bouncy Castle]. 
 
 === Download Source Code ===
 Using git tool to download the source code code, suppose your code is located in home directory
@@ -70,24 +66,17 @@ Install packages listed below:
  # yum install openssl-devel
  # yum install unzip gcc
 Also install the following packages: <BR>
-Database system: MySQL 5.0 / MariaDB or later, or PostgreSQL <BR> 
-Java web application container: Glassfish 3.0 or later, or Tomcat 6.0 or later. <br>
+Database system: MariaDB  5.5.44 or later<BR> 
+Java web application container: Tomcat 7.0 or later. <br>
 Notes: You should install mariadb-server  ,net-tools on RHEL7.
 
 === JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this:
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
-Besides, if you are using jdk6 and previous, pls copy corresponding jars to $JAVA_HOME/jre/lib/security to support the provider. Download these jars from Oracle website [http://www.oracle.com/technetwork/java/javase/downloads/jce-6-download-429243.html jce-6-download].
- # unzip jce_policy-6.zip
- # cp jce/*.jar  JAVA_HOME/jre/lib/security
-Notes: Some JDK, especially openJDK 1.6 haven't integrated with bouncy castle, so you need copy the binary of bouncy castle, in some case named as "bcprov-jdk*.jar" to this directory:$JAVA_HOME/lib/ext, you can download Bouncy Castle provider from here [http://www.bouncycastle.org/latest_releases.html Bouncy Castle]. 
 
 === Web Container Configuration ===
-Attestation requires glassfish version 3.0, or tomcat 6.0 or later. <br>
+Attestation requires tomcat 7.0 or later. <br>
 Attestation needs install Jackson library into the web container’s endorsed modules directory. These libraries’ version must be 1.9 or later, you can find them from $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib after building the attestation. <br>
-If you use glassfish as the web container, you need copy these jars to GLASSFISH_HOME/modules.
-Do like this:
- cp $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib/jackson*.jar $GLASSFISH_HOME/modules
 
 === Deploy ===
  # cd $HOME/OpenAttestation/deploy
@@ -179,7 +168,7 @@ Attestation service must use “aikqverify” program, so you need to compile an
  # cd aikqverify-2.3
  # make
  # make install
-Besides, you need to make sure glassfish or tomcat have the write permission for the directory of "/var/opt/intel/aikverifyhome/data".
+Besides, you need to make sure tomcat have the write permission for the directory of "/var/opt/intel/aikverifyhome/data".
 
 ==== Create SAML Signing Key ====
 In this section, you will create a keystore SAML.jks with a signing private key, and this private key must be protected by a password.<br>
@@ -198,15 +187,13 @@ The jar file will create a file /etc/intel/cloudsecurity/EndorsementCA.propertie
  # cp /etc/intel/cloudsecurity/clientfiles/PrivacyCA.cer /etc/intel/cloudsecurity/PrivacyCA.cer
 
 ==== Create Attestation Server Certificate ====
-In this part, you will create an attestation server certificate, run the below commands:
- # cd $GLASSFISH_HOME/domains/domain1/config 
-In case using tomcat as web container, please create a directory named "Certificate" in the $TOMCAT_HOME directory and go to "Certificate" instead. The default password is “changeit”, you can change the value.
+Please create a directory named "Certificate" in the $TOMCAT_HOME directory and go to "Certificate". The default password is “changeit”, you can change the value.
  # rm -rf keystore.jks
  # keytool -genkey -alias s1as -keyalg RSA -keysize 2048 -keystore keystore.jks -storepass changeit -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -ext san=IP:<server ip> -keypass changeit
  # keytool -exportcert -alias s1as -keystore keystore.jks -storepass changeit -file ssl.<server ip>.crt
 
 Notes: 
-* please use keytool from "openjdk-7-jre-headless" to generate keystore.jks as keytool from "openjdk-6-jre-headless" doesnot support extension parameter provided in the above command.
+* please use keytool from "openjdk-7-jre-headless" to generate keystore.jks as keytool from "openjdk-7-jre-headless" doesnot support extension parameter provided in the above command.
 
 ==== Create Portal Signing Key ====
 The following commands will create a keystore portal.jks, which is used for secure connection between Whitelist Portal and Trust Dashboard, and between Whitelist Service and Attestation Service. The "password" should be consistent with mtwilson.tdbp.keystore.password and mtwilson.wlmp.keystore.password from trust-dashboard.properties and whitelist-portal.properties.
@@ -214,45 +201,24 @@ The following commands will create a keystore portal.jks, which is used for secu
  # cd /etc/intel/cloudsecurity
  # keytool -genkey -alias admin -keyalg RSA -keysize 2048 -keystore portal.jks -storepass password -dname "CN=Portal User, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -keypass password
  # keytool -importcert -file saml.crt -keystore portal.jks -storepass password -alias "mtwilson (saml)"
- # keytool -importcert -file $GLASSFISH/domains/domain1/config/ssl.<server ip>.crt -keystore portal.jks -storepass password -alias "mtwilson (ssl)"
-
-Note: For the last command of this section, replace the ssl certification directory with the corresponding directory in tomcat if using tomcat as the web container, "$TOMCAT_HOME/Certificate" for example.
+ # keytool -importcert -file $TOMCAT_HOME/Certificate/ssl.<server ip>.crt -keystore keystore.jks -storepass password -alias "mtwilson (ssl)"
 
 ==== Create oVirt Signing Key {optional}====
 Here you will create the ovirt.jks file used for secure communicating with oVirt, this is an optional step is only needed in oVirt environment. The default password is “password”, you can change the value. Follow the following commands to generate the ovirt.jks:
 
  # cd /etc/intel/cloudsecurity
  # keytool -genkey -alias ovirtssl -keyalg RSA  -keysize 2048 -keystore ovirt.jks -storepass password -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650  -keypass password
- # keytool -importcert -file $GLASSFISH/domains/domain1/config/ssl.<server ip>.crt -keystore ovirt.jks -storepass password  -alias "attestation server"
+ # keytool -importcert -file /var/lib/tomcat7/Certificate/ssl.<server ip>.crt -keystore ovirt.jks -storepass password  -alias "attestation server"
 
 ==== SSL Configuration ====
 You need configure ciphers for SSL protocol, follow these steps to add suitable ciphers:
-* Login glassfish web portal, suggestion to login via localhost, for example, http://*.*.*.*:4848/common/index.jsf
-* Browse to Configuration > server-config > Network Config > Protocols > http-listener-2.  
-* Click on the “SSL” tab, add follow ciphers: 
-TLS_ECDH_anon_WITH_AES_256_CBC_SHA, TLS_ECDH_anon_WITH_AES_128_CBC_SHA,     TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_RSA_WITH_AES_256_CBC_SHA, TLS_ECDH_RSA_WITH_AES_128_CBC_SHA, TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA
-* Click “Save.”
-* restart domain <br>
-
- # /usr/share/glassfish3/glassfish/bin/asadmin restart-domain
-
-If using tomcat as the web container, please modify tomcat configuration file by executing follow shell scripts:
+Please modify tomcat configuration file by executing follow shell scripts:
  sed -i "s/ <\/Service>/<Connector port=\"8181\" minSpareThreads=\"5\" maxSpareThreads=\"75\" enableLookups=\"false\" disableUploadTimeout=\"true\" acceptCount=\"100\" maxThreads=\"200\" scheme=\"https\" secure=\"true\" SSLEnabled=\"true\" clientAuth=\"want\" sslProtocol=\"TLS\" ciphers=\"TLS_ECDH_anon_WITH_AES_256_CBC_SHA, TLS_ECDH_anon_WITH_AES_128_CBC_SHA, TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_RSA_WITH_AES_256_CBC_SHA, TLS_ECDH_RSA_WITH_AES_128_CBC_SHA, TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA\" keystoreFile=\"Certificate\/keystore.jks\" keystorePass=\"changeit\" truststoreFile=\"Certificate\/keystore.jks\" truststorePass=\"changeit\" \/><\/Service>/g" $TOMCAT_HOME/conf/server.xml
 Note: the password "changeit" should be consistent with tomcat password from "Create Attestation Server Certificate" 
 
 ==== Deploy The Web Services ====
 Deploying the compiled web services is very easy.  <br>
-In case of using glassfish as web container, you need to copy the compiled war package to $GLASSFISH_HOME/domains/domain1/autodeploy directory in following order (suppose the build server and attestation server is the same host). <br>
- # cd $GLASSFISH_HOME/domains/domain1/autodeploy
- # cp $HOME/OpenAttestation/trust-agent/HisPrivacyCAWebServices2/target/HisPrivacyCAWebServices2.war HisPrivacyCAWebServices2.war
- # cp $HOME/OpenAttestation/services/WLMService/target/WLMService-2.3-core.war WLMService.war
- # cp $HOME/OpenAttestation/portals/WhiteListPortal/target/WhiteListPortal-2.3-core.war WhiteListPortal.war
- # cp $HOME/OpenAttestation/services/AttestationService/target/AttestationService-2.3-core.war AttestationService.war
- # cp $HOME/OpenAttestation/portals/TrustDashBoard/target/TrustDashBoard-2.3-core.war TrustDashBoard.war
-After deploying it, you should manually restart glassfish by running:
- /usr/share/glassfish3/glassfish/bin/asadmin restart-domain
-
-In case of using tomcat as web container, you need to copy the compiled war package to 
+You need to copy the compiled war package to 
 $TOMCAT_HOME/webapps directory in following order (suppose the build server and attestation server is the same host). <br>
  # cd $TOMCAT_HOME/webapps
  # cp $HOME/OpenAttestation/trust-agent/HisPrivacyCAWebServices2/target/HisPrivacyCAWebServices2.war HisPrivacyCAWebServices2.war
@@ -266,22 +232,97 @@ After deploying it, you should manually restart tomcat service by running:
  # chown -R tomcat:tomcat /var/opt/intel/aikverifyhome/
 
 == Attestation Client Installation ==
-=== Firewall configuration ===
-Make sure TCP port 9999, 9998 are not blocked by firewall.<BR>
-RHEL7
- # iptables -I INPUT 1 -p tcp --dport 9999 -j ACCEPT
- # iptables -I INPUT 1 -p tcp --dport 9998 -j ACCEPT
-=== Install Required Packages ===
-Install packages listed below:
- # yum install java-1.7.0-openjdk
- # yum install wget
- # yum install make gcc-c++
+===Enable Intel® TXT in BIOS ===
+Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example for HP8300 system: 
+* Power on, ESC key -> Startup Menu -> Computer Setup(F10)
+* Security->Setup Password, set setup password as xxxxxx then F10 save it.
+* Security->System Security, enable vtx/vtd/Embeded Security Device/Trusted Execution Technology, F10 save it.
+* File->Save Changes and Exit.
+
 === Enable Intel® TXT in BIOS ===
 Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example for HP8300 system:
 * Power on, ESC key -> Startup Menu -> Computer Setup(F10)
 * Security->Setup Password, set setup password as xxxxxx then F10 save it.
 * Security->System Security, enable vtx/vtd/Embeded Security Device/Trusted Execution Technology, F10 save it.
 * File->Save Changes and Exit.
+
+=== Firewall configuration ===
+Make sure TCP port 9999, 9998 are not blocked by firewall.<BR>
+RHEL7
+ # iptables -I INPUT 1 -p tcp --dport 9999 -j ACCEPT
+ # iptables -I INPUT 1 -p tcp --dport 9998 -j ACCEPT
+
+=== Install Required Packages ===
+Install packages listed below:
+ # yum install java-1.7.0-openjdk
+ # yum install wget
+ # yum install make gcc-c++
+ # yum groupinstall "Virtualization" "Virtualization Tools" "Virtualization Client" "Virtualization Platform"
+ # yum groupinstall "Virtualization" "Debugging Tools" "System administration tools" "Java Base" "PHP Support" "Misc" "Virtualization Client"
+ # yum install virt-manager python-virtinst libvirt-python
+ # yum install trousers
+
+===Updating GRUB2 menu ===
+Run the next command to update grub:
+ sudo update-grub
+
+First, make a backup copy of /etc/default/grub. In case something goes wrong, you can easily revert to the known-good copy:
+ cp /etc/default/grub /etc/default/grub.bak
+Then edit the file using vim or the text editor of your choice:
+ sudo vim /etc/default/grub
+Update/Create these entries/values:
+ GRUB_DEFAULT=saved
+ GRUB_SAVEDEFAULT=true
+
+Copy from /boot/grub/grub.cfg the section related to tboot 1.8.1 and paste this section into the  /etc/grub.d/40_custom file. 
+  menuentry 'GNU/Linux, with tboot 1.8.1 and Linux 3.10.0-229.el7.x86_64' --class gnu-linux --class gnu --class os  --class tboot {
+         insmod part_msdos
+         insmod ext2
+         set root='hd0,msdos1'
+         if [ x$feature_platform_search_hint = xy ]; then
+           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1 --hint='hd0,msdos1'  68b93cff-56b1-4379-bec0-0994a0563067
+         else
+           search --no-floppy --fs-uuid --set=root 68b93cff-56b1-4379-bec0-0994a0563067
+         fi
+         echo    'Loading tboot 1.8.1 ...'
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory
+         echo    'Loading Linux 3.10.0-229.el7.x86_64 ...'
+         module /boot/vmlinuz-3.10.0-229.el7.x86_64 /boot/vmlinuz-3.10.0-229.el7.x86_64 root=UUID=68b93cff-56b1-4379-bec0-0994a0563067 ro crashkernel=auto rhgb quiet  intel_iommu=on
+         echo    'Loading initial ramdisk ...'
+         module /boot/initramfs-3.10.0-229.el7.x86_64.img /boot/initramfs-3.10.0-229.el7.x86_64.img
+         echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
+         module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
+ }
+
+
+Find the line related to the multiboot process and add this: measure_nv=true
+After these two changes the /etc/grub.d/40_custom file should look like this:
+ menuentry 'TCB-Protetion Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
+         savedefault
+         insmod part_msdos
+         insmod ext2
+         set root='hd0,msdos1'
+         if [ x$feature_platform_search_hint = xy ]; then
+           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1  8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         else
+           search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
+         fi
+         echo    'Loading tboot 1.8.1 ...'
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true
+         echo    'Loading Linux 3.16.0-30-generic ...'
+         module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-e4fc6670f1bc ro   intel_iommu=on
+         echo    'Loading initial ramdisk ...'
+         module /boot/initrd.img-3.16.0-30-generic /boot/initrd.img-3.16.0-30-generic
+         echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
+         module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
+ }
+
+===Installing pactched tpm tools ===
+To install the tpm tools you need to copy them first from your server where you compiled Open Attestation using scp or the way as you prefer:
+ # cd $HOME
+ # scp <server ip>:$HOME/OpenAttestation/deploy/intall-patched-tpm-tools.bin
+And then execute the binary:
+ # ./intall-patched-tpm-tools-2.3.bin
 
 === JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: <br>
@@ -351,6 +392,78 @@ On the client side,
   # service tagent uninstall
 * Install the tagent on the client
   # ./ TrustAgentLinuxInstaller-2.3.bin
+
+==Asset tag client installation ==
+The asset Tag Management service leverages Intel TXT-enabled processors to securely write Administrator-defined descriptors to the hardware. These values can be made visible in the datacenter by using Open Attestation server. 
+
+===Before you asset tag ===
+You need to create or have the URL of a XML file where the tags are defined. There are four supported xml files for asset tag, single host (define tags for a single host), multiple hosts (you define a bunch of tags that can be used for multiple hosts with just one xml file without editing it), single host uuid (define tags for one host identifying the host with the UUID), multiple hosts UUID (you define a bunch of tags that can be used for multiple hosts with just one xml file without editing it identifying the hosts with their UUID). 
+These are examples for each case:
+* Single host:
+ <selections xmlns="urn:mtwilson-tag-selection">
+ <default>
+ <selection>
+ <subject><ip>10.1.70.26</ip></subject>
+ <attribute oid="2.5.4.789.1"><text>UbuCountry=Mexico</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>UbuState=Jalisco</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>UbuZipCode=12345</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>UbuBuilding=ZPN2</text></attribute>
+ </selection>
+ </default>
+ </selections>
+
+* Multiple Hosts
+ <selections xmlns="urn:mtwilson-tag-selection">
+ <default>
+ <selection>
+ <subject><ip>10.1.71.91</ip></subject>
+ <subject><ip>10.1.70.26</ip></subject>
+ <attribute oid="2.5.4.789.1"><text>tagval=multiplehost</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval=ipaddressonly</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval=tag value with space</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval=tag_value_with_out_spaces_multiplehost</text></attribute>
+ </selection>
+ </default>
+ </selections>
+
+* Single Host UUID
+ <selections xmlns="urn:mtwilson-tag-selection">
+ <default>
+ <selection>
+ <subject><uuid>004B840C-F052-E411-906E-0012795D96DD</uuid></subject>
+ <attribute oid="2.5.4.789.1"><text>tagval=singlehostonly</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval2=singlehost71.171</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval3=singlehost71.171</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval4=SingleHost_only</text></attribute>
+ </selection>
+ </default>
+ </selections>
+
+* Multiple Hosts UUID
+ <selections xmlns="urn:mtwilson-tag-selection">
+ <default>
+ <selection>
+ <subject><uuid>E703FD15-5BD9-E111-A146-001E67577004</uuid></subject>
+ <subject><uuid>004B840C-F052-E411-906E-0012795D96DD</uuid></subject>
+ <attribute oid="2.5.4.789.1"><text>tagval=multiplehost</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval=ipaddressonly</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval=tag value with space</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>tagval=tag_value_with_out_spaces_multiplehost</text></attribute>
+ </selection>
+ </default>
+ </selections>
+
+===Steps to asset tag a host: ===
+* On the client side run the tpa script:
+ ./var/tpa/tpa.sh
+* Select if the xml file's location where the tags will be read. It can be local or downloaded from a remote server and select the directory or URL.
+* Write the URL of your OAT's server where the endpoints are located, example:
+ http://<OAT's server ip>:8080/AttestationService/resources
+* Deploy the downloaded certificate.
+* Reboot the client to refresh the asset tag status:
+ # shutdown -r
+
+Note: a certificate can be revoked in the label Asset Tag Management. 
 
 == Examples ==
 At least OEM, OS, MLE, and HOST information should be added to Attestation Server’s White List database. 
