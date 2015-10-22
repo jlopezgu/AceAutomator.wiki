@@ -228,6 +228,13 @@ Client system must have TPM 1.2 compliant device with driver installed, and TPM/
 * Security->System Security, enable vtx/vtd/Embeded Security Device/Trusted Execution Technology, F10 save it.
 * File->Save Changes and Exit.
 
+===Enable Intel® TPM in BIOS ===
+Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example: 
+* Power on, ESC key -> Startup Menu -> Computer Setup(F10)
+Look for the Tab named "Security".
+* Security -> Enable tpm, enable tpm, F10 save it.
+* File->Save Changes and Exit.
+
 ===Firewall configuration ===
 Make sure TCP port 9999, 9998 are not blocked by firewall.
  # ufw allow 9999
