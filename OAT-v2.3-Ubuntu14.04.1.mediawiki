@@ -232,7 +232,7 @@ Client system must have TPM 1.2 compliant device with driver installed, and TPM/
 Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example: 
 * Power on, ESC key -> Startup Menu -> Computer Setup(F10)
 Look for the Tab named "Security".
-* Security -> Enable tpm, enable tpm, F10 save it.
+* Security -> Enable tpm, F10 save it.
 * File->Save Changes and Exit.
 
 ===Firewall configuration ===
