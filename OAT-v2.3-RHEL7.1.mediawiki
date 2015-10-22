@@ -78,11 +78,11 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
 Attestation requires tomcat 7.0 or later. <br>
 Attestation needs install Jackson library into the web container’s endorsed modules directory. These libraries’ version must be 1.9 or later, you can find them from $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib after building the attestation. <br>
 
-=== Deploy ===
+===Automated deploy ===
  # cd $HOME/OpenAttestation/deploy
- # bash deploy_rhel.sh --mysql <MySQL passwd of oat server> --ip <IP of oatserver>
-Note: If you want deploy the server manually ,see below
+ # bash deploy_rhel.sh --mysql <passwd> --ip <IP of Server>
 
+===Manual deploy ===
 ==== Database Initialization ==== 
 Execute following commands to create database schema:
  mysql -uroot -p<password> -e 'create database mw_as'; 
@@ -261,8 +261,10 @@ Install packages listed below:
  # yum groupinstall "Virtualization" "Debugging Tools" "System administration tools" "Java Base" "PHP Support" "Misc" "Virtualization Client"
  # yum install virt-manager python-virtinst libvirt-python
  # yum install trousers
+ # yum install dialog
 
 ===Updating GRUB2 menu ===
+This step is only needed if you plan to do asset tagging. For asset tag we need to update the sha1 of the tag into the nv-ram and then that value will be written into the PCR22, so we need to modify the grubt boot to let OAT to be able to write into the nv-ram. For doing this we need to the following steps:
 Run the next command to update grub:
  sudo update-grub
 
@@ -526,7 +528,7 @@ Host Ip Address: 192.168.1.1 <br>
 Host Port: 9999 <br>
 OEM Vendor: OEM1 <br>
 BIOS Info: New MLE1 v123 <br>
-OS-VMM Info: OS1 v1|KVM:v123 <br>
+OS-VMM Info: OS1:v1|KVM:v123 <br>
 Notes: by far, "IPAddress" and "Port" are not really used, so just leave a placeholder there. "HostName":"agent.*.com" should be the host name of the oat agent (same as what hostname cmd returns on the oat agent system). 
 * Click Add Host button
 
