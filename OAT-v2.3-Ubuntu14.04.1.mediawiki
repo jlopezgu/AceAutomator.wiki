@@ -401,8 +401,8 @@ The asset Tag Management service leverages Intel TXT-enabled processors to secur
 You need to create or have the URL of a XML file where the tags are defined. There are four kind of defining the tags, single host (define tags for a single host), multiple hosts (you define a bunch of tags that can be used for multiple hosts with just one xml file without editing it), single host uuid (define tags for one host identifying the host with the UUID), multiple hosts UUID (you define a bunch of tags that can be used for multiple hosts with just one xml file without editing it identifying the hosts with their UUID). 
 These are examples for each case:
 * Single host:
-<selections xmlns="urn:mtwilson-tag-selection">
-<default>
+ <selections xmlns="urn:mtwilson-tag-selection">
+ <default>
  <selection>
  <subject><ip>10.1.70.26</ip></subject>
  <attribute oid="2.5.4.789.1"><text>UbuCountry=Mexico</text></attribute>
