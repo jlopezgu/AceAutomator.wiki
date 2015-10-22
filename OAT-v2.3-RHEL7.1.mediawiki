@@ -453,6 +453,8 @@ These are examples for each case:
  </default>
  </selections>
 
+Note: You need to define if you are going to use asset tag with the ip of the host or its UUID because once you asset tag your first host you must use the same criteria for all the new hosts.
+
 ===Steps to asset tag a host: ===
 * On the client side run the tpa script:
  ./var/tpa/tpa.sh
