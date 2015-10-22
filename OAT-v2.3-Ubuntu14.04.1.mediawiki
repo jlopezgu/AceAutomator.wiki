@@ -630,7 +630,6 @@ In our system, we made the constraint limit for every filed, and you need to ref
 |-
 |mtwilson.db.password  || the password used to login database (optional) || mtwilson.properties || /etc/intel/cloudsecurity
 |}
-To be continue.
 
 ==Failure Root-causing==
 Check log file when you met issues: client (/var/log/tagent.log), server (catalina.out)
