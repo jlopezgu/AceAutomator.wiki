@@ -256,7 +256,7 @@ To ensure kvm is correctly installed run "virsh version" and you should get somt
  # Running hypervisor: QEMU 2.0.0
 
 ===Updating GRUB2 menu ===
-
+This step is only needed if you plan to do asset tagging. For asset taf we need to update the sha1 of the tag into the nv-ram and then that value will be written into the PCR22, so we need to modify the grubt boot to let OAT to be able to write into the nv-ram. For doing this we need to the following steps:
 Run the next command to update grub:
  sudo update-grub
 
@@ -407,7 +407,7 @@ On the client side,
 The asset Tag Management service leverages Intel TXT-enabled processors to securely write Administrator-defined descriptors to the hardware. These values can be made visible in the datacenter by using Open Attestation server. 
 
 ===Before you asset tag ===
-You need to create or have the URL of a XML file where the tags are defined. There are four supported xml files for asset tag, single host (define tags for a single host), multiple hosts (you define a bunch of tags that can be used for multiple hosts with just one xml file without editing it), single host uuid (define tags for one host identifying the host with the UUID), multiple hosts UUID (you define a bunch of tags that can be used for multiple hosts with just one xml file without editing it identifying the hosts with their UUID). 
+You need to create a local or remote xml file where the tags will be defined. There are four supported xml files for asset tag, single host (define tags for a single host), multiple hosts (you define a set of tags that can be used for multiple hosts with just one xml file without editing it), single host uuid (define tags for one host identifying the host with the UUID), multiple hosts UUID (you define a set of tags that can be used for multiple hosts with just one xml file without editing it identifying the hosts with their UUID). 
 These are examples for each case:
 * Single host:
  <selections xmlns="urn:mtwilson-tag-selection">
@@ -463,16 +463,17 @@ These are examples for each case:
  </default>
  </selections>
 
-Note: You need to define if you are going to use asset tag with the ip of the host or its UUID because once you asset tag your first host you must use the same criteria for all the new hosts.
+Note: You cannot mix in the same file between UUID's and IP Addresses.
 
 ===Steps to asset tag a host: ===
 * On the client side run the tpa script:
  ./var/tpa/tpa.sh
-* Select if the xml file's location where the tags will be read. It can be local or downloaded from a remote server and select the directory or URL.
-* Write the URL of your OAT's server where the endpoints are located, example:
+* Select if the tags will be read from a local or external file.
+* Select the local's file location or enter the remote URL.
+* Enter the URL where OAT's endpoints are located, example:
  http://<OAT's server ip>:8080/AttestationService/resources
-* Deploy the downloaded certificate.
-* Reboot the client to refresh the asset tag status:
+* Deploy the downloaded certificate. Ths mean that the tags will be converted into sha1 and will be set into a nv-ram's space.
+* Reboot the client to refresh the asset tag status, this will write the sha1 written in the nv-ram into the PCR22.
  # shutdown -r
 
 Note: a certificate can be revoked in the label Asset Tag Management. 
