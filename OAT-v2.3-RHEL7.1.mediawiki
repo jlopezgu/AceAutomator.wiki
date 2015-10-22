@@ -1,7 +1,7 @@
 =Build and Install OpenAttestation (2.3)=
 == Build ==
 === System Requirement ===
-The build environment has been validated in RHEL7.
+The build environment has been validated in RHEL7.1.
 === Proxy Configuration Setup ===
 If you build package behind firewall, you would need to setup following proxies in order to download source code and needed libraries.
  # export http_proxy= http://<proxy_server>:<proxy_port>
@@ -52,10 +52,10 @@ If you want skip our test cases, you can use this command:
 
 == Attestation Server Installation ==
 === System Requirement ===
-So far, the server installation has been verified on RHEL7.
+So far, the server installation has been verified on RHEL7.1.
 === Firewall configuration ===
 Make sure TCP port 8181, 8080 are not blocked by firewall.<BR>
-RHEL7
+RHEL7.1
  # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
  # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
 
@@ -68,7 +68,7 @@ Install packages listed below:
 Also install the following packages: <BR>
 Database system: MariaDB  5.5.44 or later<BR> 
 Java web application container: Tomcat 7.0 or later. <br>
-Notes: You should install mariadb-server  ,net-tools on RHEL7.
+Notes: You should install mariadb-server  ,net-tools on RHEL7.1.
 
 === JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this:
@@ -248,7 +248,7 @@ Look for the Tab named "Security".
 
 === Firewall configuration ===
 Make sure TCP port 9999, 9998 are not blocked by firewall.<BR>
-RHEL7
+RHEL7.1
  # iptables -I INPUT 1 -p tcp --dport 9999 -j ACCEPT
  # iptables -I INPUT 1 -p tcp --dport 9998 -j ACCEPT
 
