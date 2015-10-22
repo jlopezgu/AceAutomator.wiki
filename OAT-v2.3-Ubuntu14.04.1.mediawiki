@@ -179,9 +179,7 @@ The jar file will create a file /etc/intel/cloudsecurity/EndorsementCA.propertie
  # cp /etc/intel/cloudsecurity/clientfiles/PrivacyCA.cer /etc/intel/cloudsecurity/PrivacyCA.cer
 
 ====Create Attestation Server Certificate ====
-In this part, you will create an attestation server certificate, run the below commands: 
- # cd $GLASSFISH_HOME/domains/domain1/config 
-In case using tomcat as web container, please create a directory named "Certificate" in the $TOMCAT_HOME directory and go to "Certificate" instead. The default password is “changeit”, you can change the value. 
+Please create a directory named "Certificate" in the $TOMCAT_HOME directory and go to "Certificate". The default password is “changeit”, you can change the value. 
  # rm -rf keystore.jks
  # keytool -genkey -alias s1as -keyalg RSA -keysize 2048 -keystore keystore.jks -storepass changeit -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -ext san=IP:<server ip> -keypass changeit
  # keytool -exportcert -alias s1as -keystore keystore.jks -storepass changeit -file ssl.<server ip>.crt
@@ -201,6 +199,8 @@ Here you will create the ovirt.jks file used for secure communicating with oVirt
  # keytool -genkey -alias ovirtssl -keyalg RSA  -keysize 2048 -keystore ovirt.jks -storepass password -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650  -keypass password
  # keytool -importcert -file /var/lib/tomcat7/Certificate/ssl.<server ip>.crt -keystore ovirt.jks -storepass password  -alias "attestation server"
 
+==== SSL Configuration ====
+You need configure ciphers for SSL protocol, follow these steps to add suitable ciphers:
 Please modify tomcat configuration file by executing follow shell scripts: 
  sed -i "s/ <\/Service>/<Connector port=\"8181\" minSpareThreads=\"5\" maxSpareThreads=\"75\" enableLookups=\"false\" disableUploadTimeout=\"true\" acceptCount=\"100\" maxThreads=\"200\" scheme=\"https\" secure=\"true\" SSLEnabled=\"true\" clientAuth=\"want\" sslProtocol=\"TLS\" ciphers=\"TLS_ECDH_anon_WITH_AES_256_CBC_SHA, TLS_ECDH_anon_WITH_AES_128_CBC_SHA, TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_RSA_WITH_AES_256_CBC_SHA, TLS_ECDH_RSA_WITH_AES_128_CBC_SHA, TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA\" keystoreFile=\"Certificate\/keystore.jks\" keystorePass=\"changeit\" truststoreFile=\"Certificate\/keystore.jks\" truststorePass=\"changeit\" \/><\/Service>/g" $TOMCAT_HOME/conf/server.xml
 
@@ -335,7 +335,7 @@ To install the tpm tools you need to copy them first from your server where you 
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/deploy/intall-patched-tpm-tools.bin
 And then execute the binary:
- # ./TrustAgentLinuxInstaller-2.3.bin
+ # ./intall-patched-tpm-tools-2.3.bin
 
 ===JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: 
