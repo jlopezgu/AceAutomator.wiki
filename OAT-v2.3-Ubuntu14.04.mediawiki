@@ -1,7 +1,7 @@
 =Build and Install OpenAttestation (2.3)=
 ==Build==
 ===System Requirement===
-The build environment has been validated in Ubuntu 14.04.1 
+The build environment has been validated in Ubuntu 14.04
 
 ===Proxy Configuration Setup===
 If you build package behind firewall, you would need to setup following proxies in order to download source code and needed libraries. 
@@ -52,7 +52,7 @@ If you want skip our test cases, you can use this command:
 
 ==Attestation Server Installation==
 ===System Requirement===
-So far, the server installation has been verified on Ubuntu14.04.1. 
+So far, the server installation has been verified on Ubuntu14.04. 
 
 ===Firewall configuration===
 Make sure TCP port 8181, 8080 are not blocked by firewall.
