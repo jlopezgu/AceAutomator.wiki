@@ -15,7 +15,7 @@ If you build package behind firewall, you would need to setup following proxies 
  # apt-get install zip make g++ makeself
 
 ===Download Source Code===
-Use git tool to download the source code , suppose your code is located in home directory 
+Use GIT to download the source code suppose your code is located in home directory.
  # cd $HOME
  # git clone https://github.com/OpenAttestation/OpenAttestation/
 
