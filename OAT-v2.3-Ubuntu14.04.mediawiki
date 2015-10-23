@@ -249,7 +249,7 @@ Install packages listed below:
  # apt-get install tboot
  # apt-get install dialog
 
-To ensure kvm is correctly installed run "virsh version" and you should get somthing like this:
+To ensure kvm is correctly installed run "virsh version" and you should get something like this:
  # Compiled against library: libvirt 1.2.2
  # Using library: libvirt 1.2.2
  # Using API: QEMU 1.2.2
