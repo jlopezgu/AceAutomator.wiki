@@ -19,7 +19,7 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
 === Download Source Code ===
-Using git tool to download the source code code, suppose your code is located in home directory
+Use git tool to download the source code code, suppose your code is located in home directory
  # cd $HOME
  # git clone https://github.com/OpenAttestation/OpenAttestation/
 
