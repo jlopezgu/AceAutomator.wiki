@@ -97,7 +97,7 @@ We need to create some configuration files used by the later setup process. Thes
  mtwilson.db.driver=com.mysql.jdbc.Driver
  mtwilson.db.url=jdbc:mysql://localhost/mw_as 
  mtwilson.db.user=root
- mtwilson.db.password=password
+ mtwilson.db.password=<password>
  # nano /etc/intel/cloudsecurity/privacyca-client.properties
  PrivacyCaUrl=https://<server ip>:8181/HisPrivacyCAWebServices2
  PrivacyCaSubjectName=HIS_Privacy_CA
