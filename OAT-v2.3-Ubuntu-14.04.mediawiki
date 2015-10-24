@@ -81,7 +81,7 @@ Ensure that after OAT project is built Jackson libraries, version 1.9 or later, 
  $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib 
 
 ====Database Initialization ====
-Execute following commands to create database schema: 
+Execute the following commands to create database schema: 
  # cd $HOME/OpenAttestation
  # mysql -uroot -p<password> -e 'create database mw_as'; 
  # mysql -uroot -p<password> mw_as < database/mysql/src/main/resources/com/intel/mtwilson/database/mysql/mtwilson.sql
