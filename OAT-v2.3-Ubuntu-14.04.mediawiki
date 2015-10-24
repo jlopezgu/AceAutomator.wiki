@@ -43,15 +43,15 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
     </proxy>
   </proxies>
  </settings>
-* Build source code
+* In case that you don't plan to use XenServer run the following commmands.
  # cd $HOME/OpenAttestation
  # git checkout v2.3
  # mvn clean install -DskipTests=true
 
-* Use this commands if you will use XenServer
+* In case that you plan to use XenServer run the following commmands.
  # cd $HOME/OpenAttestation
  # git checkout v2.3
- # mvn clean install  -DskipTests=true –Dcompile.xenserver=true
+ # mvn clean install -DskipTests=true –Dcompile.xenserver=true
 
 ==Attestation Server Installation==
 ===System Requirement===
