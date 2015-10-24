@@ -83,8 +83,8 @@ Ensure that after OAT project is built Jackson libraries, version 1.9 or later, 
 ====Database Initialization ====
 Execute the following commands to create database schema: 
  # cd $HOME/OpenAttestation
- # mysql -uroot -p<password> -e 'create database mw_as'; 
- # mysql -uroot -p<password> mw_as < database/mysql/src/main/resources/com/intel/mtwilson/database/mysql/mtwilson.sql
+ # mysql -uroot -p<db password> -e 'create database mw_as'; 
+ # mysql -uroot -p<db password> mw_as < database/mysql/src/main/resources/com/intel/mtwilson/database/mysql/mtwilson.sql
 
 ====Create Configuration Files ====
 We need to create some configuration files used by the later setup process. These configuration files include mtwilson.properties, privacyca-client.properties, PrivacyCA.properties, attestation-service.properties, trust-dashboard.properties and whitelist-portal.properties. 
@@ -97,7 +97,7 @@ We need to create some configuration files used by the later setup process. Thes
  mtwilson.db.driver=com.mysql.jdbc.Driver
  mtwilson.db.url=jdbc:mysql://localhost/mw_as 
  mtwilson.db.user=root
- mtwilson.db.password=<password>
+ mtwilson.db.password=<db password>
  # nano /etc/intel/cloudsecurity/privacyca-client.properties
  PrivacyCaUrl=https://<server ip>:8181/HisPrivacyCAWebServices2
  PrivacyCaSubjectName=HIS_Privacy_CA
