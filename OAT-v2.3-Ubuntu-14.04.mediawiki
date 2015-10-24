@@ -133,7 +133,7 @@ Notes:
  saml.keystore.password=<SAML password>
  saml.validity.seconds=3600
  saml.issuer=https://<server ip>:8181 
- saml.key.password=changeit
+ saml.key.password=<SAML password>
  privacyca.server=<server ip>
  com.intel.mtwilson.as.business.trust.sleepTime=1
 
