@@ -111,7 +111,7 @@ We need to create some configuration files used by the later setup process. Thes
  ecLocation=/opt/intel/cloudsecurity/trustagent
  TpmOwnerAuth=1111111111111111111111111111111111111111
 Notes: 
-* TpmOwnerAuth only accept two type value, 20 long characters or 40 long hex number. 
+* TpmOwnerAuth only accepts two types of values, 20 long characters or 40 long hex number. 
 * The value of "ecStorage" indicate where you store the EC file, you can specify the value as "FILE" beside "NVRAM" if you want to store EC in file system instead of non-volatile memory.
 * The field of "server ip" in the context of this page can be replaced with host FQDN as well, the benifit of using FQDN instead of IP address is there is no need to modify the configuration file or re-generate the certificate after the changing of IP address.
 
