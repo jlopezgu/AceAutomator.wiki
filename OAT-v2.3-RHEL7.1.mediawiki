@@ -79,8 +79,8 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
 === Web Container Configuration ===
-Attestation requires tomcat 7.0 or later. <br>
-Attestation needs install Jackson library into the web container’s endorsed modules directory. These libraries’ version must be 1.9 or later, you can find them from $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib after building the attestation. <br>
+Ensure that after compilation Jackson libraries version 1.9 or later are located in this path:
+ $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib 
 
 ===Automated deploy ===
  # cd $HOME/OpenAttestation/deploy
