@@ -139,7 +139,7 @@ Notes:
 
  # nano /etc/intel/cloudsecurity/trust-dashboard.properties
  mtwilson.tdbp.keystore.dir=/etc/intel/cloudsecurity
- mtwilson.tdbp.keystore.password=password
+ mtwilson.tdbp.keystore.password=<Portal password>
  imagesRootPath = images/
  trustUnknow = images/Unknown.png
  trustTure = images/Trusted.png
