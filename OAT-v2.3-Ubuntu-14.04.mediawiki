@@ -130,7 +130,7 @@ Notes:
  com.intel.mountwilson.as.openssl.cmd=openssl.sh
  saml.key.alias=samlkey1
  saml.keystore.file=SAML.jks
- saml.keystore.password=changeit
+ saml.keystore.password=<SAML password>
  saml.validity.seconds=3600
  saml.issuer=https://<server ip>:8181 
  saml.key.password=changeit
