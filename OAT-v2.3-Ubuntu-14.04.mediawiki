@@ -77,7 +77,7 @@ Install packages listed below:
 
 ===Manual deploy ===
 ====Web Container Configuration====
-Ensure that after OAT project is built Jackson libraries are located in this path:
+Ensure that after OAT project is built Jackson libraries (Version 1.9 or later) are located in this path:
  $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib 
 
 ====Database Initialization ====
