@@ -117,7 +117,7 @@ Notes:
 
  # nano /etc/intel/cloudsecurity/PrivacyCA.properties
  ClientFilesDownloadUsername=admin
- ClientFilesDownloadPassword=password
+ ClientFilesDownloadPassword=<CFDP password>
 
  # nano /etc/intel/cloudsecurity/attestation-service.properties
  com.intel.mountwilson.as.trustagent.timeout=3
