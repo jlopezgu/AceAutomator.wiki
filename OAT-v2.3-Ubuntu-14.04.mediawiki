@@ -154,7 +154,7 @@ Notes:
 
  # nano /etc/intel/cloudsecurity/whitelist-portal.properties
  mtwilson.wlmp.keystore.dir=/etc/intel/cloudsecurity
- mtwilson.wlmp.keystore.password=password
+ mtwilson.wlmp.keystore.password=<Portal password>
  mtwilson.wlmp.openSourceHypervisors=KVM;Xen
  mtwilson.wlmp.sessionTimeOut=1800
  mtwilson.wlmp.pagingSize=8
