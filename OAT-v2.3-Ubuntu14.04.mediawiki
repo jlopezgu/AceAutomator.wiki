@@ -4,7 +4,7 @@
 The build environment has been validated in Ubuntu 14.04
 
 ===Proxy Configuration Setup===
-If you build package behind firewall, you would need to setup following proxies in order to download source code and needed libraries. 
+If you build package behind a firewall, you would need to setup following proxies in order to download source code and needed libraries. 
  # export http_proxy= http://<proxy_server>:<proxy_port>
  # export https_proxy= https://<proxy_server>:<proxy_port>
  # export ftp_proxy= ftp://<proxy_server>:<proxy_port>
@@ -15,21 +15,21 @@ If you build package behind firewall, you would need to setup following proxies 
  # apt-get install zip make g++ makeself
 
 ===Download Source Code===
-Use GIT to download the source code suppose your code is located in home directory.
+Use GIT to download the source code, suppose your code is located in the home directory.
  # cd $HOME
  # git clone https://github.com/OpenAttestation/OpenAttestation/
 
 ===Download XenServer SDK {optional}===
-If you plan to use XenServer feature, you need download [http://downloadns.citrix.com.edgesuite.net/akdlm/7289/XenServer-6.2.0-SDK.zip XenServer-6.2.0-SDK.zip] from XenServer website, and copy xenserver-6.2.0-1.jar from zip to citrix-sdk directory. 
+If you plan to use the XenServer feature, you need download [http://downloadns.citrix.com.edgesuite.net/akdlm/7289/XenServer-6.2.0-SDK.zip XenServer-6.2.0-SDK.zip] from XenServer website, and copy xenserver-6.2.0-1.jar from zip to citrix-sdk directory. 
  # unzip XenServer-6.2.0-SDK.zip
  # cp XenServer-SDK/XenServerJava/bin/xenserver-6.2.0-1.jar $HOME/OpenAttestation/services/citrix-sdk/
 
 ===JDK Configuration===
-Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: 
+Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted providers in $JAVA_HOME/jre/lib/security/java.security like this: 
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
 ===Build Source Code===
-Open Attestation 2.3 uses maven tool to build source code. Run the following commands to build the source code, if the code is built behind the firewall, you need explicitly adjust "settings.xml" to add proxy for maven. 
+Open Attestation 2.3 uses maven tool to build source code. If the code is built behind the firewall, you need explicitly adjust "settings.xml" to add proxy for maven. 
 * add proxy for maven in the maven conf file ~/.m2/settings.xml
  <proxies>
     <proxy>
@@ -67,8 +67,8 @@ Install packages listed below:
  # apt-get install gcc unzip
 
 Also install the following packages: 
-* Database system: MySQL 5.6.19
-* Java web application container:Tomcat 7.0 or later. 
+* Database system: MySQL 5.6.19.
+* Java web application container:Tomcat 7.0. 
 
 ===Automated deploy ===
  # cd $HOME/OpenAttestation/deploy
@@ -222,7 +222,7 @@ After deploying it, you should manually restart tomcat service by running:
 
 ==Attestation Client Installation ==
 ===Enable Intel® TXT in BIOS ===
-Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example for HP8300 system: 
+Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is an example: 
 * Power on, ESC key -> Startup Menu -> Computer Setup(F10)
 * Security->Setup Password, set setup password as xxxxxx then F10 save it.
 * Security->System Security, enable vtx/vtd/Embeded Security Device/Trusted Execution Technology, F10 save it.
@@ -256,7 +256,7 @@ To ensure kvm is correctly installed run "virsh version" and you should get some
  # Running hypervisor: QEMU 2.0.0
 
 ===Updating GRUB2 menu ===
-This step is only needed if you plan to do asset tagging. For asset tag we need to update the sha1 of the tag into the nv-ram and then that value will be written into the PCR22, so we need to modify the grubt boot to let OAT to be able to write into the nv-ram. For doing this we need to the following steps:
+This step is only needed if you plan to do asset tagging. For asset tag we need to update the sha1 of the tag into the nv-ram and then that value will be written into the PCR22, so we need to modify the grub boot to let OAT be able to write into the nv-ram. For doing this we need to the following steps:
 Run the next command to update grub:
  sudo update-grub
 
@@ -344,17 +344,17 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
 ===Start Agent Service in General Client ===
-If you install client package before, you should uninstall it. 
+If you installed client package before, you should uninstall it. 
  # /etc/init.d/tagent uninstall (uninstall service)
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
-You just need run the bin file located in $HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin. After installed the bin package, you should make sure tagent service is running. If it is inactive, you must manually start it. 
+You just need run the bin file located in $HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin. After installing the bin package, you should make sure tagent service is running. If it is inactive, you must manually start it manually. 
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # ./TrustAgentLinuxInstaller-2.3.bin
  # service  tagent  status (check service)
  # service  tagent  start (start service)
 Note: When to run the bin package, it will prompt to type the download username and password, you can get the two values from /etc/intel/cloudsecurity/PrivacyCA.properties on server side. <br>
-If you want to install automatic, you should do below.
+If you want to install automatically, you should run the following commands:
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # scp <server ip>:$HOME/OpenAttestation/deploy/tagent_auto_install.sh .
