@@ -32,9 +32,7 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
 Open Attestation 2.3 uses maven tool to build source code. If the code is built behind the firewall, you need explicitly adjust "settings.xml" to add proxy for maven. 
 * add proxy for maven in the maven conf file ~/.m2/settings.xml
  <?xml version="1.0" encoding="UTF-8"?>
-<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
-          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+ <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
   <proxies>
     <proxy>
       <id>myproxy</id>
@@ -44,7 +42,7 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
       <port>proxy_port</port>
     </proxy>
   </proxies>
-</settings>
+ </settings>
 * build source code
  # cd $HOME/OpenAttestation
  # git checkout v2.3
