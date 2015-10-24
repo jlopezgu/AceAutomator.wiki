@@ -6,5 +6,5 @@ And there is one separate BKM for each tested Linux distribution. Look into belo
 |-
 |RHEL7     || [[OAT v2.3 RHEL7.1]]
 |-
-|Ubuntu14.04.1 || [[OAT v2.3 Ubuntu14.04.1]]
+|Ubuntu14.04.1 || [[OAT v2.3 Ubuntu 14.04]]
 |}
