@@ -68,10 +68,8 @@ Install packages listed below:
  # apt-get install openssl
  # apt-get install libssl-dev
  # apt-get install gcc unzip
-
-Also install the following packages: 
-* Database system: MySQL 5.6.19.
-* Java web application container:Tomcat 7.0. 
+ # apt-get install tomcat7 
+ # apt-get install mysql-server
 
 ===Automated deploy ===
  # cd $HOME/OpenAttestation/deploy
