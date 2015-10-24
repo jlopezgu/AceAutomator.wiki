@@ -77,7 +77,8 @@ Install packages listed below:
 
 ===Manual deploy ===
 ====Web Container Configuration====
-Attestation needs install Jackson library into the web container’s endorsed modules directory. These libraries’ version must be 1.9 or later, you can find them from $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib after building the attestation. <br>
+Ensure that after compilation Jackson libraries version 1.9 or later are located at the next path:
+ $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib 
 
 ====Database Initialization ====
 Execute following commands to create database schema: 
