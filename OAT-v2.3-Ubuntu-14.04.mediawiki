@@ -91,6 +91,7 @@ We need to create some configuration files used by the later setup process. Thes
  # mkdir -p /etc/intel/cloudsecurity
  # chown -R tomcat7:tomcat7 /etc/intel  (take "tomcat" for example, you should make sure tomcat have the permission on this folder)
  # cd /etc/intel/cloudsecurity
+
  # nano /etc/intel/cloudsecurity/mtwilson.properties
  mtwilson.api.baseurl=https://<server ip>:8181
  mtwilson.api.ssl.policy=TRUST_FIRST_CERTIFICATE
@@ -98,6 +99,7 @@ We need to create some configuration files used by the later setup process. Thes
  mtwilson.db.url=jdbc:mysql://localhost/mw_as 
  mtwilson.db.user=root
  mtwilson.db.password=<db password>
+
  # nano /etc/intel/cloudsecurity/privacyca-client.properties
  PrivacyCaUrl=https://<server ip>:8181/HisPrivacyCAWebServices2
  PrivacyCaSubjectName=HIS_Privacy_CA
@@ -110,6 +112,7 @@ We need to create some configuration files used by the later setup process. Thes
  ecSigningKeySize=2048
  ecLocation=/opt/intel/cloudsecurity/trustagent
  TpmOwnerAuth=1111111111111111111111111111111111111111
+
 Notes: 
 * TpmOwnerAuth only accepts two types of values, 20 long characters or 40 long hex number. 
 * The value of "ecStorage" indicates where you store the EC file, you can specify the value as "FILE" beside "NVRAM" if you want to store EC in file system instead of non-volatile memory.
