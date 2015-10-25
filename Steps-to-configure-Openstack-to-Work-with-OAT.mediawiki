@@ -6,16 +6,17 @@
  # openssl s_client -connect 10.1.70.164:8181 | tee /etc/nova/ssl.crt
 
 4. Make the install script executable.
- # chmod +x icehouse_geo-tag_patch.tgz
+ # chmod +x juno-oat-openstack-exensions-release.tgz
 
 5. Extract the package using tar xvzf.
- # tar xvzf"icehouse_geo-tag_patch.tgz"
+ # tar xvzf "juno-oat-openstack-exensions-release.tgz"
 
 6. Go into the tidrectory that was just created
- # cd icehouse
+ # cd juno-oat-openstack-exensions-release
 
 7. Remove Ubuntu OpenStack Themes
  # apt-get remove --purge openstack-dashboard-ubuntu-theme
+Note: before you continue the next step you need to modify the configuration files to adapt them using the environment data.
 
 8. Now run the install script
  # ./setup
