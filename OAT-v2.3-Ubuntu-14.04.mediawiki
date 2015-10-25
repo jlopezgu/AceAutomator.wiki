@@ -240,10 +240,10 @@ Below is an example:
 * Power on, F2 key -> Setup Menu
 Look for the Tab named "Security":
 * Security->System Security, enable the following:
- * Intel Virtualization (VTX).
- * Virtualiztion technology (VT).
- * Embeded Security Device.
- * Trusted Execution Technology (TXT).
+** Intel Virtualization (VTX).
+** Virtualiztion technology (VT).
+** Embeded Security Device.
+** Trusted Execution Technology (TXT).
 * File->Save Changes and Exit.
 
 ===Enable Intel® TPM in BIOS ===
