@@ -237,7 +237,7 @@ You need to increase the memory heap space to avoid one of the known issues, in 
 ===Enable Intel® TXT in BIOS ===
 Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is an example:
 * Enter to the BIOS.
-* Go to 'Security' -> System Security, enable the following:
+* Go to Security -> System Security, enable the following:
 ** Intel Virtualization (VTX).
 ** Virtualiztion technology (VT).
 ** Embeded Security Device.
