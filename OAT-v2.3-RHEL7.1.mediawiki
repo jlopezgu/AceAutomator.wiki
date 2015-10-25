@@ -235,6 +235,8 @@ After deploying it, you should manually restart tomcat service by running:
  # service tomcat restart
  # chown -R tomcat:tomcat /var/opt/intel/aikverifyhome/
 
+Note: You need to increase the memory heap space to 1gb to avoid one of the known issues.
+
 == Attestation Client Installation ==
 ===Enable Intel® TXT in BIOS ===
 Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is an example: 
