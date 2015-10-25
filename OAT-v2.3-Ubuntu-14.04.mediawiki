@@ -239,16 +239,15 @@ Client system must have TPM 1.2 compliant device with driver installed, and TPM/
 * Enter to the BIOS.
 * Go to Security -> System Security, enable the following:
 ** Intel Virtualization (VTX).
-** Virtualiztion technology (VT).
+** Virtualiztion Technology (VT).
 ** Embeded Security Device.
 ** Trusted Execution Technology (TXT).
 * File->Save Changes and Exit.
 
 ===Enable Intel® TPM in BIOS ===
 Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example: 
-* Power on, F2 key -> Setup Menu
-Look for the Tab named "Security".
-* Security -> Enable tpm, save it.
+* Enter to the BIOS.
+* Go to Security -> Enable TPM.
 * Save Changes and Exit.
 
 ===Firewall configuration ===
