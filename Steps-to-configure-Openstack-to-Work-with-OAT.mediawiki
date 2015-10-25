@@ -3,7 +3,7 @@
 2. Have OAT appraiser service ready on a server and add one compute node as trusted host
 
 3. get certfile.cer with following command:
-  openssl s_client -connect <hostname_of_oatservice>:8443 | tee /etc/nova/certfile.cer
+  openssl s_client -connect 10.1.70.164:8181 | tee /etc/nova/ssl.crt
 
 4. You could check if the node was added as trusted successfully with command:
   curl --noproxy <hostname_of_oatservice> -v --cacert ./certfile.cer -H "Content-Type: application/json" -X POST -d '{"hosts":["<hostname_of_trusted_client>"]}' https://<hostname_of_oatservice>:8443/AttestationService/resources/PollHosts
