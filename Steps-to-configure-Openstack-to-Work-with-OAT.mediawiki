@@ -3,6 +3,19 @@
 2. Have OAT appraiser service ready on a server and add one compute node as trusted host
 
 3. Run the next command:
-  openssl s_client -connect 10.1.70.164:8181 | tee /etc/nova/ssl.crt
+ # openssl s_client -connect 10.1.70.164:8181 | tee /etc/nova/ssl.crt
 
-4. 
+4. Make the install script executable.
+ # chmod +x icehouse_geo-tag_patch.tgz
+
+5. Extract the package using tar xvzf.
+ # tar xvzf"icehouse_geo-tag_patch.tgz"
+
+6. Go into the tidrectory that was just created
+ # cd icehouse
+
+7. Remove Ubuntu OpenStack Themes
+ # apt-get remove --purge openstack-dashboard-ubuntu-theme
+
+8. Now run the install script
+ # ./setup
