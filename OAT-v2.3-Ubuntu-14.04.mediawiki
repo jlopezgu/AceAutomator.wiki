@@ -242,13 +242,13 @@ Client system must have TPM 1.2 compliant device with driver installed, and TPM/
 ** Virtualiztion Technology (VT).
 ** Embeded Security Device.
 ** Trusted Execution Technology (TXT).
-* File->Save Changes and Exit.
+* Save changes and exit.
 
 ===Enable Intel® TPM in BIOS ===
 Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example: 
 * Enter to the BIOS.
 * Go to Security -> Enable TPM.
-* Save Changes and Exit.
+* Save changes and exit.
 
 ===Firewall configuration ===
 Make sure TCP port 9999, 9998 are not blocked by firewall.
