@@ -225,6 +225,14 @@ After deploying it, you should manually restart tomcat service by running:
  # service tomcat7 restart
  # chown -R tomcat7:tomcat7 /var/opt/intel/aikverifyhome/
 
+===Increase heap space ===
+You need to increase the memory heap space to avoid one of the known issues, in order to change the java heap space follow these instructions:
+* Edit the tomcat7 file
+ # nano /etc/default/tomcat7
+* Look for JAVA_OPTS variable and set Xmx value to  “-Xmx1024m” and save the file
+* Restart tomcat server
+
+
 ==Attestation Client Installation ==
 ===Enable Intel® TXT in BIOS ===
 Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is an example: 
