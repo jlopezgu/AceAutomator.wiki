@@ -128,7 +128,7 @@ Notes:
  com.intel.mountwilson.as.home=/var/opt/intel/aikverifyhome
  com.intel.mountwilson.as.aikqverify.cmd=aikqverify
  com.intel.mountwilson.as.openssl.cmd=openssl.sh
- saml.key.alias=samlkey1
+ saml.key.alias=<SAML key alias>
  saml.keystore.file=SAML.jks
  saml.keystore.password=<SAML password>
  saml.validity.seconds=3600
@@ -174,8 +174,8 @@ Besides, you need to make sure tomcat have the write permission for the director
 In this section, you will create a keystore SAML.jks with a signing private key, and this private key must be protected by a password.<br>
 You can follow the below commands to generate these certificates. But you should modify the some fields according to your preference, find the definition in /etc/intel/cloudsecurity/attestation-service.properties. 
  # cd /etc/intel/cloudsecurity
- # keytool -genkey -alias <saml.key.alias> -keyalg RSA  -keysize 2048 -keystore <saml.keystore.file> -storepass <saml.keystore.password> -dname "CN=AttestationService, OU=Mt Wilson, O=My Org, C=US" -validity 3650  -keypass <saml.key.password>
- # keytool -export -alias <saml.key.alias> -keystore <saml.keystore.file> -storepass <saml.keystore.password> -file saml.crt
+ # keytool -genkey -alias <SAML key alias> -keyalg RSA  -keysize 2048 -keystore <SAML file name> -storepass <SAML password> -dname "CN=AttestationService, OU=Mt Wilson, O=My Org, C=US" -validity 3650  -keypass <saml.key.password>
+ # keytool -export -alias <SAML key alias> -keystore <SAML file name> -storepass <SAML password> -file saml.crt
 
 ====Create EK Signing Certificate ====
 The jar file will create a file /etc/intel/cloudsecurity/EndorsementCA.properties, and store the password in the file that defines the password as EndorsementP12Pass. The commands is as bellows: 
@@ -183,19 +183,21 @@ The jar file will create a file /etc/intel/cloudsecurity/EndorsementCA.propertie
  # java -jar $HOME/OpenAttestation/trust-agent/HisPrivacyCAWebServices2/target/HisPrivacyCAWebServices2-2.3-setup.jar
  # cp /etc/intel/cloudsecurity/clientfiles/PrivacyCA.cer /etc/intel/cloudsecurity/PrivacyCA.cer
 
+Ensure the PrivacyCA.cer file was created successfully in /etc/intel/cloudsecurity
+
 ====Create Attestation Server Certificate ====
-Please create a directory named "Certificate" in the $TOMCAT_HOME directory and go to "Certificate". The default password is “changeit”, you can change the value. 
+Please create a directory named "Certificate" in the $TOMCAT_HOME directory and go to "Certificate".
  # rm -rf keystore.jks
- # keytool -genkey -alias s1as -keyalg RSA -keysize 2048 -keystore keystore.jks -storepass changeit -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -ext san=IP:<server ip> -keypass changeit
- # keytool -exportcert -alias s1as -keystore keystore.jks -storepass changeit -file ssl.<server ip>.crt
+ # keytool -genkey -alias s1as -keyalg RSA -keysize 2048 -keystore keystore.jks -storepass <SAML password> -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -ext san=IP:<server ip> -keypass <SAML password>
+ # keytool -exportcert -alias s1as -keystore keystore.jks -storepass <SAML password> -file ssl.<server ip>.crt
 Notes: 
 * please use keytool from "openjdk-7-jre-headless" to generate keystore.jks as keytool from "openjdk-7-jre-headless" doesnot support extension parameter provided in the above command.
 
 ====Create Portal Signing Key ====
-The following commands will create a keystore portal.jks, which is used for secure connection between Whitelist Portal and Trust Dashboard, and between Whitelist Service and Attestation Service. The "password" should be consistent with mtwilson.tdbp.keystore.password and mtwilson.wlmp.keystore.password from trust-dashboard.properties and whitelist-portal.properties. 
+The following commands will create a keystore portal.jks, which is used for secure connection between Whitelist Portal and Trust Dashboard, and between Whitelist Service and Attestation Service. The <Portal password> should be consistent with mtwilson.tdbp.keystore.password and mtwilson.wlmp.keystore.password from trust-dashboard.properties and whitelist-portal.properties. 
  # cd /etc/intel/cloudsecurity
- # keytool -genkey -alias admin -keyalg RSA -keysize 2048 -keystore portal.jks -storepass password -dname "CN=Portal User, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -keypass password
- # keytool -importcert -file saml.crt -keystore portal.jks -storepass password -alias "mtwilson (saml)"
+ # keytool -genkey -alias admin -keyalg RSA -keysize 2048 -keystore portal.jks -storepass <Portal password> -dname "CN=Portal User, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -keypass <Portal password>
+ # keytool -importcert -file saml.crt -keystore portal.jks -storepass <Portal password> -alias "mtwilson (saml)"
  # keytool -importcert -file $TOMCAT_HOME/Certificate/ssl.<server ip>.crt -keystore keystore.jks -storepass password -alias "mtwilson (ssl)"
 
 ====Create oVirt Signing Key {optional} ====
@@ -205,17 +207,15 @@ Here you will create the ovirt.jks file used for secure communicating with oVirt
  # keytool -importcert -file /var/lib/tomcat7/Certificate/ssl.<server ip>.crt -keystore ovirt.jks -storepass password  -alias "attestation server"
 
 ==== SSL Configuration ====
-You need configure ciphers for SSL protocol, follow these steps to add suitable ciphers:
-Please modify tomcat configuration file by executing follow shell scripts: 
- sed -i "s/ <\/Service>/<Connector port=\"8181\" minSpareThreads=\"5\" maxSpareThreads=\"75\" enableLookups=\"false\" disableUploadTimeout=\"true\" acceptCount=\"100\" maxThreads=\"200\" scheme=\"https\" secure=\"true\" SSLEnabled=\"true\" clientAuth=\"want\" sslProtocol=\"TLS\" ciphers=\"TLS_ECDH_anon_WITH_AES_256_CBC_SHA, TLS_ECDH_anon_WITH_AES_128_CBC_SHA, TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_RSA_WITH_AES_256_CBC_SHA, TLS_ECDH_RSA_WITH_AES_128_CBC_SHA, TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA\" keystoreFile=\"Certificate\/keystore.jks\" keystorePass=\"changeit\" truststoreFile=\"Certificate\/keystore.jks\" truststorePass=\"changeit\" \/><\/Service>/g" $TOMCAT_HOME/conf/server.xml
+You need to configure ciphers for SSL protocol, follow these steps to add suitable ciphers:
+Look for the tomcat7 server.xml  file (find / -name server.xml), you will use the full path in this command: 
+ sed -i "s/ <\/Service>/<Connector port=\"8181\" minSpareThreads=\"5\" maxSpareThreads=\"75\" enableLookups=\"false\" disableUploadTimeout=\"true\" acceptCount=\"100\" maxThreads=\"200\" scheme=\"https\" secure=\"true\" SSLEnabled=\"true\" clientAuth=\"want\" sslProtocol=\"TLS\" ciphers=\"TLS_ECDH_anon_WITH_AES_256_CBC_SHA, TLS_ECDH_anon_WITH_AES_128_CBC_SHA, TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_RSA_WITH_AES_256_CBC_SHA, TLS_ECDH_RSA_WITH_AES_128_CBC_SHA, TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA, TLS_DHE_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_DSS_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_DHE_RSA_WITH_AES_128_CBC_SHA, TLS_DHE_DSS_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA\" keystoreFile=\"Certificate\/keystore.jks\" keystorePass=\"<SAML password>\" truststoreFile=\"Certificate\/keystore.jks\" truststorePass=\"<SAML password>\" \/><\/Service>/g" $TOMCAT_HOME/conf/server.xml
 
-Note: the password "changeit" should be consistent with tomcat password from "Create Attestation Server Certificate" 
+Note: the password <SAML password> should be consistent with tomcat password from "Create Attestation Server Certificate" 
 
 ====Deploy The Web Services ====
-Deploying the compiled web services is very easy. <br>
-
-You need to copy the compiled war package to $TOMCAT_HOME/webapps directory in following order (suppose the build server and attestation server is the same host). 
- # cd $TOMCAT_HOME/webapps
+You need to copy the compiled war package to <tomcat7 directory>/webapps directory in following order (suppose the build server and attestation server is the same host). 
+ # cd $<tomcat7 directory>/webapps
  # cp $HOME/OpenAttestation/trust-agent/HisPrivacyCAWebServices2/target/HisPrivacyCAWebServices2.war HisPrivacyCAWebServices2.war
  # cp $HOME/OpenAttestation/services/WLMService/target/WLMService-2.3-core.war WLMService.war
  # cp $HOME/OpenAttestation/portals/WhiteListPortal/target/WhiteListPortal-2.3-core.war WhiteListPortal.war
