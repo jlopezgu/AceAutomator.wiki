@@ -240,7 +240,7 @@ Client system must have TPM 1.2 compliant device with driver installed, and TPM/
 Below is an example:
 * Power on, F2 key -> Setup Menu
 
-Look for the Tab named "Security".
+Look for the Tab named "Security":
 
 * Security-> Enable TXT, save it.
 * File->Save Changes and Exit.
