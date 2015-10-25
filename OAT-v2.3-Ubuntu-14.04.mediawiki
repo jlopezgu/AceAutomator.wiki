@@ -241,6 +241,7 @@ Below is an example:
 * Power on, F2 key -> Setup Menu
 
 Look for the Tab named "Security".
+
 * Security-> Enable TXT, save it.
 * File->Save Changes and Exit.
 
