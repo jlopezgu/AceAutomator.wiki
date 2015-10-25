@@ -16,7 +16,7 @@
 
 7. Remove Ubuntu OpenStack Themes
  # apt-get remove --purge openstack-dashboard-ubuntu-theme
-Note: before you continue the next step you need to modify the configuration files to adapt them using the environment data.
+Note: Before applying the patch, please update nova_settings and horizon_settings files to change Attestation server IP and acces credentials.
 
 8. Now run the install script
  # ./setup
