@@ -235,9 +235,7 @@ You need to increase the memory heap space to avoid one of the known issues, in 
 
 ==Attestation Client Installation ==
 ===Enable Intel® TXT in BIOS ===
-Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation.
-
-Below is an example:
+Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is an example:
 * Power on, F2 key -> Setup Menu
 Look for the Tab named "Security":
 * Security->System Security, enable the following:
