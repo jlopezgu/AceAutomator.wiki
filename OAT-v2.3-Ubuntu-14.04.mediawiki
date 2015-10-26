@@ -370,7 +370,7 @@ You need to run the bin file located in '$HOME/OpenAttestation/trust-agent/Trust
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # ./TrustAgentLinuxInstaller-2.3.bin
-Note: When to run the bin package, it will prompt to type the download username and password, you can get the two values from /etc/intel/cloudsecurity/PrivacyCA.properties on server side. <br>
+Note: When you run the bin package, it will prompt to type the download username and password, you can get the two values from '/etc/intel/cloudsecurity/PrivacyCA.properties' on server side. <br>
 
 After installing the bin package, you should make sure tagent service is running. If it is inactive, you must manually start it. 
 
