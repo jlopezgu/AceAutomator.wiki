@@ -389,7 +389,7 @@ Example:
 Note: If TPM's ownership has been taken, please run "/usr/local/bin/tagent fixek”   or “/etc/init.d/tagent fixek" to forcibly generate EC. 
 
 ===Start Agent Service in XenServer Client ===
-The only thing that needs to be installed on the XenServer to make it work is the [http://downloadns.citrix.com.edgesuite.net/akdlm/8161/XenServer-6.2-measured-boot.iso XenServer-6.2-measured-boot.iso] 
+In case you want to try Citrix Xen, the only thing that needs to be installed on the XenServer to make it work is the [http://downloadns.citrix.com.edgesuite.net/akdlm/8161/XenServer-6.2-measured-boot.iso XenServer-6.2-measured-boot.iso] 
  # mkdir /mnt/xenserver –p
  # mount -o loop XenServer-6.2-measured-boot.iso /mnt/xenserver/
  # cd /mnt/xenserver/
