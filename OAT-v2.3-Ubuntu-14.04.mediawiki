@@ -246,7 +246,7 @@ In order to work with OAT client must have enabled TPM/TXT in BIOS. Below is an 
 * Save changes and exit.
 
 ===Enable Intel® TPM in BIOS ===
-* Client system must have TPM 1.2 compliant device with driver installed.
+Client system must have TPM 1.2 compliant device with driver installed.
 * Enter to the BIOS.
 * Go to Security -> Enable TPM.
 * Save changes and exit.
