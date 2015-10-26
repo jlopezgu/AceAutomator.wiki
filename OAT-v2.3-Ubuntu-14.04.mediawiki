@@ -434,7 +434,7 @@ Install the tagent on the client
 The asset Tag Management service leverages Intel TXT-enabled processors to securely write Administrator-defined descriptors to the hardware. These values can be made visible in the datacenter by using Open Attestation server. 
 
 ===Before You Asset Tag ===
-You need to create or have the URL of a XML file where the tags are defined. There are four supported xml files for asset tag, single host (define tags for a single host using IP), multiple hosts (you define a set of tags that can be used for multiple hosts with one xml file using their IPs), single host uuid (define tags for one host identifying the host using its UUID), multiple hosts UUID (you define a set of tags that can be used for multiple hosts with one xml file using their UUID). 
+You need to create or have the URL of a XML file where the tags are defined. There are four supported XML files for asset tag, single host (define tags for a single host using IP), multiple hosts (you define a set of tags that can be used for multiple hosts with one XML file using their IPs), single host UUID(define tags for one host identifying the host using its UUID), multiple hosts UUID (you define a set of tags that can be used for multiple hosts with one XML file using their UUID). 
 These are examples for each case:
 * Single host:
  <selections xmlns="urn:mtwilson-tag-selection">
