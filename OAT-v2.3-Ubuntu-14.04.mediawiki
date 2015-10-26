@@ -274,7 +274,7 @@ You should get something like this:
  Running hypervisor: QEMU 2.0.0
 
 ===Updating GRUB2 menu ===
-This step is only needed if you plan on asset tagging your host. You need to modify the grub tool to allow OAT to write our tag certificate SHA-1 value to PCR22 on reboot (value written is obtained from nv-ram, which is updated when you run the tpa.sh script). Below are the steps to follow in order to set up GRUB:
+This step is only needed if you plan on asset tagging your host. You need to modify the grub tool to allow OAT to write our tag certificate SHA-1 value to PCR22 on reboot (value written is obtained from nv-ram, which is updated when you run the tpa.sh script). Below are the steps in order to set up GRUB:
  sudo update-grub
 
 First, make a backup copy of /etc/default/grub. In case something goes wrong, you can easily revert to the known-good copy:
