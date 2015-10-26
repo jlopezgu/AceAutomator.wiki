@@ -234,8 +234,9 @@ You need to increase the memory heap space to avoid one of the known issues, in 
 
 
 ==Attestation Client Installation ==
+In order to work with OAT you must have enabled TPM/TXT in BIOS. Below is an example to enable Intel TXT: 
+
 ===Enable Intel® TXT in BIOS ===
-In order to work with OAT you must have enabled TPM/TXT in BIOS. Below is a example to enable Intel TXT: 
 * Enter to the BIOS.
 * Go to Security -> System Security, enable the following:
 ** Intel Virtualization (VTX).
@@ -245,7 +246,6 @@ In order to work with OAT you must have enabled TPM/TXT in BIOS. Below is a exam
 * Save changes and exit.
 
 ===Enable Intel® TPM in BIOS ===
-Client system must have TPM 1.2 compliant device with driver installed, and TPM/TXT enabled in BIOS to perform the operation. Below is a example: 
 * Enter to the BIOS.
 * Go to Security -> Enable TPM.
 * Save changes and exit.
