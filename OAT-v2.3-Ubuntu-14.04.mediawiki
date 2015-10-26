@@ -435,10 +435,10 @@ The asset Tag Management service leverages Intel TXT-enabled processors to secur
 
 ===Before You Asset Tag ===
 You need to create or have the URL of a XML file where the tags are defined. There are four supported XML files for asset tag: 
-* Single host (define tags for a single host by using IP). 
-* Multiple hosts (you define a set of tags that can be used for multiple hosts with one XML file by using their IPs).
-* Single host UUID (define tags for one host identifying the host by using its UUID).
-* ultiple hosts UUID (you define a set of tags that can be used for multiple hosts with one XML file by using their UUID). 
+# Single host (define tags for a single host by using IP). 
+# Multiple hosts (you define a set of tags that can be used for multiple hosts with one XML file by using their IPs).
+# Single host UUID (define tags for one host identifying the host by using its UUID).
+# Multiple hosts UUID (you define a set of tags that can be used for multiple hosts with one XML file by using their UUID). 
 Below are examples for each one:
 * Single host:
  <selections xmlns="urn:mtwilson-tag-selection">
