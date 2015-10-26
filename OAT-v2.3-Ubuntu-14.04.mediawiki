@@ -349,7 +349,7 @@ Login as root user and install trousers with the next commands:
 Run the TCSD daemon in the background:
  # tcsd
 
-===Installing patched tpm tools ===
+===Installing patch TPM Tools ===
 To install the tpm tools you need to copy them first from your server where you compiled Open Attestation using scp or the way as you prefer:
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/deploy/intall-patched-tpm-tools.bin
