@@ -414,7 +414,9 @@ Update the TPM password in OAT
 On the server side, the TPM password template has to be modified for the change.
 Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
  # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
+
 Back up the original zip package.
+
  # cp /etc/intel/cloudsecurity/clientfiles.zip /etc/intel/cloudsecurity/clientfiles_bak.zip
 Compress a new zip package with the updated TPM password
  # cd /etc/intel/cloudsecurity/clientfiles
