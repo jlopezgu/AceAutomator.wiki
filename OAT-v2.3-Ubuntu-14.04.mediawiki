@@ -366,7 +366,7 @@ If you installed client package before, you should uninstall it.
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
 
 ===Manual installation ===
-You need to run the bin file located in $HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin. 
+You need to run the bin file located in $HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin. Note: after running the last command you will need to type the server ip address, the privacy CA user and the privacy CA password.
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # ./TrustAgentLinuxInstaller-2.3.bin
