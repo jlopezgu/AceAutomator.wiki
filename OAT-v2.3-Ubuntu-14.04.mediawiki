@@ -338,7 +338,7 @@ Update grub:
 
 Verify the new entry was added into '/boot/grub/grub.cfg'.
 
-Now restart your Host and select the boot entry you've specified to work with Asset Tag.
+Finally restart your Host and select the boot entry you've specified to work with Asset Tag.
 
 ===TCG Software Stack installation ===
 Login as root user and install trousers with the next commands:
