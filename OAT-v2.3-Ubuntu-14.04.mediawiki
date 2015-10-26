@@ -370,7 +370,7 @@ You need to run the bin file located in '$HOME/OpenAttestation/trust-agent/Trust
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # ./TrustAgentLinuxInstaller-2.3.bin
-Note: you will need to type the server ip address, server port, the privacy CA user and the privacy CA password.
+Note: you will need to type the server ip address, server port, privacy CA user and privacy CA password.
 
 After installing the bin package, you should make sure tagent service is running. If it is inactive, you must manually start it manually. 
 
