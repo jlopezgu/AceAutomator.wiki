@@ -274,8 +274,7 @@ You should get something like this:
  Running hypervisor: QEMU 2.0.0
 
 ===Updating GRUB2 menu ===
-This step is only needed if you plan to do asset tagging. For asset tag we need to update the sha1 of the tag into the nv-ram and then that value will be written into the PCR22, so we need to modify the grub boot to let OAT be able to write into the nv-ram. For doing this we need to the following steps:
-Run the next command to update grub:
+This step is only needed if you plan to do asset tagging. For asset tag you need to update the SHA-1 of the tag into the nv-ram and then that value will be written into the PCR22, so we need to modify the grub boot to let OAT be able to write into the nv-ram. Run the next command to update grub:
  sudo update-grub
 
 First, make a backup copy of /etc/default/grub. In case something goes wrong, you can easily revert to the known-good copy:
