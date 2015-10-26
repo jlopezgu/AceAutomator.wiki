@@ -352,7 +352,7 @@ Run the TCSD daemon in the background:
 ===Installing patched tpm tools ===
 To install the tpm tools you need to copy them first from your server where you compiled Open Attestation using scp or the way as you prefer:
  # cd $HOME
- # scp <nowiki><server ip><nowiki/> :$HOME/OpenAttestation/deploy/intall-patched-tpm-tools.bin
+ # scp <nowiki>&lt;</nowiki>server ip><nowiki>&lt;</nowiki>  :$HOME/OpenAttestation/deploy/intall-patched-tpm-tools.bin
 And then execute the binary:
  # ./intall-patched-tpm-tools-2.3.bin
 
