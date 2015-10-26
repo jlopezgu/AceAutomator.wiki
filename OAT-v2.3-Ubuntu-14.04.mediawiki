@@ -1,15 +1,3 @@
- <selections xmlns="urn:mtwilson-tag-selection">
- <default>
- <selection>
- <subject><ip>10.1.1.2</ip></subject>
- <attribute oid="2.5.4.789.1"><text>Country=CountryName</text></attribute>
- <attribute oid="2.5.4.789.1"><text>State=StateName</text></attribute>
- <attribute oid="2.5.4.789.1"><text>ZipCode=12345</text></attribute>
- <attribute oid="2.5.4.789.1"><text>Building=Building1</text></attribute>
- </selection>
- </default>
- </selections>
-
 =Build and Install OpenAttestation (2.3)=
 ==Build==
 ===System Requirement===
