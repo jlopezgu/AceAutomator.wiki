@@ -332,7 +332,8 @@ After these two changes the /etc/grub.d/40_custom file should look like this:
          echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
          module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
  }
-
+Update grub:
+ # sudo update-grub
 
 ===TCG Software Stack installation ===
 Login as root user and install trousers with the next commands:
