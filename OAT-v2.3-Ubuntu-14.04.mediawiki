@@ -435,7 +435,7 @@ The asset Tag Management service leverages Intel TXT-enabled processors to secur
 
 ===Before You Asset Tag ===
 You need to create or have the URL of a XML file where the tags are defined. There are four supported XML files for asset tag: 
-# Single host - Define tags for a single host by using IP. 
+# Single host - Define tags for a single host by using its IP. 
 # Multiple hosts - Define a set of tags that can be used for multiple hosts with one XML file by using their IPs.
 # Single host UUID - Define tags for one host identifying the host by using its UUID.
 # Multiple hosts UUID - Define a set of tags that can be used for multiple hosts with one XML file by using their UUIDs. 
