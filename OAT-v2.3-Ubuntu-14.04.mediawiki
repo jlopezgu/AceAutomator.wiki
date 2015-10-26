@@ -399,7 +399,7 @@ In case you want to try Citrix Xen, you need to install XenServer to make it wor
 Uninstall or disable the tagent on boot up otherwise it would take ownership automatically on startup.
  # chkconfig –del tagent
 Clear TPM settings in BIOS, and make sure that TPM is neither owned nor enabled.
-Check the tpm status by the following commands
+Check the TPM status by the following commands
  # cat /sys/class/misc/tpm0/device/enabled
  # cat /sys/class/misc/tpm0/device/owned 
 Set the TPM password
@@ -411,7 +411,7 @@ Now the TPM password is set and it could be verified by executing
  # The public key will be displayed 
 Update the TPM password in OAT
 
-On the server side, the tpm password template has to be modified for the change.
+On the server side, the TPM password template has to be modified for the change.
 Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
  # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
 Back up the original zip package.
