@@ -361,6 +361,7 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
 ===Start Agent Service in General Client ===
+===Manual installation ===
 If you installed client package before, you should not uninstall it. 
  # /etc/init.d/tagent uninstall
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
@@ -374,7 +375,8 @@ After installing the bin package, you should make sure tagent service is running
  # service  tagent  status
  # service  tagent  start
 Note: When to run the bin package, it will prompt to type the download username and password, you can get the two values from /etc/intel/cloudsecurity/PrivacyCA.properties on server side. <br>
-If you want to install automatically, you should run the following commands:
+===Automated installation ===
+Run the following commands:
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # scp <server ip>:$HOME/OpenAttestation/deploy/tagent_auto_install.sh .
