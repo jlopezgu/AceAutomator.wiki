@@ -395,7 +395,7 @@ In case you want to try Citrix Xen, you need to install XenServer to make it wor
  # cd /mnt/xenserver/
  # ./install.sh
 
-====How to Reset the Client TPM Password====
+==How to Reset the Client TPM Password==
 * Uninstall or disable the tagent on boot up otherwise it would take ownership automatically on startup.
  # chkconfig –del tagent
 * Clear TPM settings in BIOS, and make sure that TPM is neither owned nor enabled.
