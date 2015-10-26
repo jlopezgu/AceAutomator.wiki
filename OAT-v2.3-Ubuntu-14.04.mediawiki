@@ -57,7 +57,7 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
 ===System Requirement===
 So far, the server installation has been verified on Ubuntu14.04. 
 
-===Firewall configuration===
+===Firewall Configuration===
 Make sure TCP port 8181 and 8080 are not blocked by firewall.
  # ufw allow 8181
  # ufw allow 8080
@@ -71,11 +71,11 @@ Install packages listed below:
  # apt-get install tomcat7 
  # apt-get install mysql-server
 
-===Automated deploy ===
+===Automated Deploy ===
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_ubuntu.sh --mysql <passwd> --ip <IP of Server>
 
-===Manual deploy ===
+===Manual Deploy ===
 ====Web Container Configuration====
 Ensure that after OAT project is built Jackson libraries, version 1.9 or later, are located in this path:
  $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib 
@@ -225,7 +225,7 @@ After deploying it, you should manually restart tomcat service by running:
  # service tomcat7 restart
  # chown -R tomcat7:tomcat7 /var/opt/intel/aikverifyhome/
 
-===Increase heap space ===
+===Increase Heap Space ===
 You need to increase the memory heap space to avoid one of the known issues, in order to change the java heap space follow these instructions:
 * Edit the tomcat7 file.
  # nano /etc/default/tomcat7
@@ -251,7 +251,7 @@ Client system must have TPM 1.2 compliant device with driver installed.
 * Go to Security -> Enable TPM.
 * Save changes and exit.
 
-===Firewall configuration ===
+===Firewall Configuration ===
 Make sure TCP port 9999 and 9998 are not blocked by firewall.
  # ufw allow 9999
  # ufw allow 9998
@@ -273,7 +273,7 @@ You should get something like this:
  Using API: QEMU 1.2.2
  Running hypervisor: QEMU 2.0.0
 
-===Updating GRUB2 menu ===
+===Updating GRUB2 Menu ===
 This step is only needed if you plan on asset tagging your host. You need to modify the grub tool to allow OAT to write our tag certificate SHA-1 value to PCR22 on reboot (value written is obtained from nv-ram, which is updated when you run the tpa.sh script). Below are the steps in order to set up GRUB, you should be logged as root user:
  # update-grub
 
@@ -349,7 +349,7 @@ Login as root user and install trousers with the next commands:
 Run the TCSD daemon in the background:
  # tcsd
 
-===Installing patch TPM Tools ===
+===Installing Patch TPM Tools ===
 To install the tpm tools you need to copy them first from your server where you compiled Open Attestation using scp or the way as you prefer:
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/deploy/intall-patched-tpm-tools.bin
@@ -365,7 +365,7 @@ If you installed client package before, you should uninstall it.
  # /etc/init.d/tagent uninstall
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
 
-===Manual installation ===
+===Manual Installation ===
 You need to run the bin file located in '$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin'. 
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
@@ -377,7 +377,7 @@ After installing the bin package, you should make sure tagent service is running
  # service  tagent  status
  # service  tagent  start
 
-===Automated installation ===
+===Automated Installation ===
 Run the following commands:
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
@@ -427,10 +427,10 @@ On the client side,
 * Install the tagent on the client
  # ./ TrustAgentLinuxInstaller-2.3.bin
 
-==Asset tag client installation ==
+==Asset Tag Client Installation ==
 The asset Tag Management service leverages Intel TXT-enabled processors to securely write Administrator-defined descriptors to the hardware. These values can be made visible in the datacenter by using Open Attestation server. 
 
-===Before you asset tag ===
+===Before You Asset Tag ===
 You need to create or have the URL of a XML file where the tags are defined. There are four supported xml files for asset tag, single host (define tags for a single host), multiple hosts (you define a bunch of tags that can be used for multiple hosts with just one xml file without editing it), single host uuid (define tags for one host identifying the host with the UUID), multiple hosts UUID (you define a bunch of tags that can be used for multiple hosts with just one xml file without editing it identifying the hosts with their UUID). 
 These are examples for each case:
 * Single host:
@@ -489,7 +489,7 @@ These are examples for each case:
 
 Note: You need to define if you are going to use asset tag with the ip of the host or its UUID because once you asset tag your first host you must use the same criteria for all the new hosts.
 
-===Steps to asset tag a host: ===
+===Steps To Asset Tag A Host: ===
 * On the client side run the tpa script:
  ./var/tpa/tpa.sh
 * Select if the tag's xml file is local or remote.
