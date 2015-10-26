@@ -31,3 +31,7 @@ Besides, you need also to restart the tomcat.
 10. Chrome_UI Bug_TrustDashBoard_Home - Trust Report not showing all PCRs and Whitelist values
 
 11. Chrome_UI Bug_Home - Refresh button under the Trust Status column is generating 2 report entries under the "Reports" tab.
+
+12. In case you have issues installing trousers and get the next error "/usr/bin/dpkg returned an error code (1)" you will need to manually take ownership of /dev/tpm0 using the following commands:
+ # chown tss /dev/tpm0
+ # chgrp tss /dev/tpm0 
