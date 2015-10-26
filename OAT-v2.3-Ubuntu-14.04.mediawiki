@@ -498,7 +498,8 @@ Note: You need to define if you are going to use asset tag with the IP or its UU
 
 ===Steps To Asset Tag A Host: ===
 On the client side run the tpa script:
- ./var/tpa/tpa.sh
+ # /var/tpa/tpa.sh
+
 ====Using remote XML file ====
 
 
