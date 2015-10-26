@@ -366,10 +366,11 @@ If you installed client package before, you should uninstall it.
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
 
 ===Manual installation ===
-You need to run the bin file located in $HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin. Note: after running the last command you will need to type the server ip address, server port, the privacy CA user and the privacy CA password.
+You need to run the bin file located in $HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin. 
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # ./TrustAgentLinuxInstaller-2.3.bin
+Note: you will need to type the server ip address, server port, the privacy CA user and the privacy CA password.
 
 After installing the bin package, you should make sure tagent service is running. If it is inactive, you must manually start it manually. 
 
