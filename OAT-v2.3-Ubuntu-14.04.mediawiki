@@ -267,7 +267,7 @@ Install packages listed below:
 
 To ensure kvm is correctly installed run:
  # virsh version 
-And you should get something like this:
+You should get something like this:
  Compiled against library: libvirt 1.2.2
  Using library: libvirt 1.2.2
  Using API: QEMU 1.2.2
