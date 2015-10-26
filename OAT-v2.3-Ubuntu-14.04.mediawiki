@@ -436,9 +436,9 @@ The asset Tag Management service leverages Intel TXT-enabled processors to secur
 ===Before You Asset Tag ===
 You need to create or have the URL of a XML file where the tags are defined. There are four supported XML files for asset tag: 
 # Single host IP - Define tags for a single host by using its IP. 
-# Multiple hosts IP - Define a set of tags that can be used for multiple hosts with one XML file by using their IPs.
+# Multiple host IPs - Define a set of tags that can be used for multiple hosts with one XML file by using their IPs.
 # Single host UUID - Define tags for one host identifying the host by using its UUID.
-# Multiple hosts UUID - Define a set of tags that can be used for multiple hosts with one XML file by using their UUIDs. 
+# Multiple host UUIDs - Define a set of tags that can be used for multiple hosts with one XML file by using their UUIDs. 
 Below are examples for each one:
 * Single host IP:
  <selections xmlns="urn:mtwilson-tag-selection">
@@ -494,7 +494,7 @@ Below are examples for each one:
  </default>
  </selections>
 
-Note: You need to define if you are going to use asset tag with the ip of the host or its UUID because once you asset tag your first host you must use the same criteria for all the new hosts.
+Note: You need to define if you are going to use asset tag with the IP or its UUID because once you asset tag your first host you must use the same criteria for upcoming hosts.
 
 ===Steps To Asset Tag A Host: ===
 * On the client side run the tpa script:
