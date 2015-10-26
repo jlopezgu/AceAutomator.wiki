@@ -283,9 +283,13 @@ Then edit the file using vim or the text editor of your choice:
  # sudo vim /etc/default/grub
 Find the line that contains
  GRUB_DEFAULT=0
-And set it to
- GRUB_DEFAULT=x
-where x is the index of grub menu item to which you would like to boot to by default. Note that the menu items are zero-indexed. That means that the first item in the list is 0 and that the sixth item is actually 5. So to boot to the sixth item in the list, the line would read:
+And set it to:
+ GRUB_DEFAULT=saved
+Add a new entry:
+ GRUB_SAVEDEFAULT=true
+Save the file and exit.
+
+Where x is the index of grub menu item to which you would like to boot to by default. Note that the menu items are zero-indexed. That means that the first item in the list is 0 and that the sixth item is actually 5. So to boot to the sixth item in the list, the line would read:
  GRUB_DEFAULT=5
 If you forgot the order of the items, take a look at /boot/grub/grub.cfg. Each menu entry is specified by a line of type:
  menuentry 'Ubuntu' [options] {
