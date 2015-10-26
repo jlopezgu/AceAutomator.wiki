@@ -273,6 +273,18 @@ You should get something like this:
  Using API: QEMU 1.2.2
  Running hypervisor: QEMU 2.0.0
 
+ <selections xmlns="urn:mtwilson-tag-selection">
+ <default>
+ <selection>
+ <subject><ip>10.1.1.2</ip></subject>
+ <attribute oid="2.5.4.789.1"><text>Country=CountryName</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>State=StateName</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>ZipCode=12345</text></attribute>
+ <attribute oid="2.5.4.789.1"><text>Building=Building1</text></attribute>
+ </selection>
+ </default>
+ </selections>
+
 ===Updating GRUB2 Menu ===
 This step is only needed if you plan on asset tagging your host. You need to modify the grub tool to allow OAT to write our tag certificate SHA-1 value to PCR22 on reboot (value written is obtained from nv-ram, which is updated when you run the tpa.sh script). Below are the steps in order to set up GRUB, you should be logged as root user:
  # update-grub
@@ -334,6 +346,10 @@ After these two changes the '/etc/grub.d/40_custom' file should look like this:
          module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
  }
 
+Update grub:
+ # update-grub
+
+Verify the new entry was added into '/boot/grub/grub.cfg'.
 
 Finally restart your host and select the boot entry you've specified to work with Asset Tag.
 
