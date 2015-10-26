@@ -494,7 +494,7 @@ Below are examples for each one:
  </default>
  </selections>
 
-Note: You need to define if you are going to use asset tag with the IP or its UUID because once you asset tag your first host you must use the same criteria for upcoming hosts.
+Note: You need to define if you are going to use asset tag with the IP or its UUID because once you asset tag the first host, you must use the same criteria for upcoming hosts.
 
 ===Steps To Asset Tag A Host: ===
 * On the client side run the tpa script:
