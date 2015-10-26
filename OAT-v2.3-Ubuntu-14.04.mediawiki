@@ -382,7 +382,7 @@ Run the following commands:
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # scp <server ip>:$HOME/OpenAttestation/deploy/tagent_auto_install.sh .
- # bash tagent_auto_install.sh --bin_path <Path to TrustAgentLinuxInstaller-*.bin> --ip <IP of oatserver> --port <PORT of oatserver> --pca_user <PCA User name> --pca_passwd <PCA passwd> --tpm_passwd <TPM passwd>
+ # bash tagent_auto_install.sh --bin_path <Path to TrustAgentLinuxInstaller-*.bin> --ip <Server ip> --port <Server port> --pca_user <PCA User name> --pca_passwd <PCA passwd> --tpm_passwd <TPM passwd>
 
 Example:
  # bash tagent_auto_install.sh --bin_path $HOME/TrustAgentLinuxInstaller-2.3.bin --ip 192.168.122.95 --port 8181 --pca_user admin --pca_passwd p2 --tpm_passwd 1111111111111111
