@@ -340,7 +340,7 @@ Verify the new entry was added into '/boot/grub/grub.cfg'.
 
 Finally restart your host and select the boot entry you've specified to work with Asset Tag.
 
-===TCG (Truste Computing Group) Software Stack installation ===
+===TCG (Trusted Computing Group) Software Stack installation ===
 Login as root user and install trousers with the next commands:
  # apt-get install trousers
  # apt-get install trousers-dbg
