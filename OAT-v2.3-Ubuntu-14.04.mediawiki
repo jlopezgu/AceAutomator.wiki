@@ -191,7 +191,7 @@ Please create a directory named "Certificate" in the $TOMCAT_HOME directory and 
  # keytool -genkey -alias s1as -keyalg RSA -keysize 2048 -keystore keystore.jks -storepass <SAML password> -dname "CN=<server ip>, OU=Mt Wilson, O=My Org, C=US" -validity 3650 -ext san=IP:<server ip> -keypass <SAML password>
  # keytool -exportcert -alias s1as -keystore keystore.jks -storepass <SAML password> -file ssl.<server ip>.crt
 Notes: 
-* please use keytool from "openjdk-7-jre-headless" to generate keystore.jks as keytool from "openjdk-7-jre-headless" doesnot support extension parameter provided in the above command.
+* please use keytool from "openjdk-7-jre-headless" to generate keystore.jks as keytool from "openjdk-7-jre-headless" does not support extension parameter provided in the above command.
 
 ====Create Portal Signing Key ====
 The following commands will create a keystore portal.jks, which is used for secure connection between Whitelist Portal and Trust Dashboard, and between Whitelist Service and Attestation Service. The <Portal password> should be consistent with mtwilson.tdbp.keystore.password and mtwilson.wlmp.keystore.password from trust-dashboard.properties and whitelist-portal.properties. 
@@ -227,10 +227,10 @@ After deploying it, you should manually restart tomcat service by running:
 
 ===Increase Heap Space ===
 You need to increase the memory heap space to avoid one of the known issues, in order to change the java heap space follow these instructions:
-* Edit the tomcat7 file.
+Edit the tomcat7 file.
  # nano /etc/default/tomcat7
-* Look for JAVA_OPTS variable and set Xmx value to  “-Xmx1024m” and save the file.
-* Restart tomcat server.
+Look for JAVA_OPTS variable and set Xmx value to  “-Xmx1024m” and save the file.
+Restart tomcat server.
 
 
 ==Attestation Client Installation ==
