@@ -290,7 +290,7 @@ You need to create or have the URL of a XML file where the tags are defined. The
 # Single host UUID - Define tags for one host identifying the host by using its UUID.
 # Multiple host UUIDs - Define a set of tags that can be used for multiple hosts with one XML file by using their UUIDs. 
 Below are examples for each one:
-* Single host IP:
+* Single host IP
  <selections xmlns="urn:mtwilson-tag-selection">
  <default>
  <selection>
