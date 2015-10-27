@@ -80,7 +80,8 @@ You need to increase the memory heap space to avoid one of the known issues, in 
 Edit the tomcat7 file.
  # nano /etc/default/tomcat7
 Look for JAVA_OPTS variable and set Xmx value to  '-Xmx1024m' and save the file.
-Restart tomcat server.
+Restart tomcat serve:
+ # service tomcat7 restart
 
 ==Attestation Client Installation ==
 In order to work with OAT client must have enabled TPM/TXT in BIOS. Below is an example to enable Intel TXT/TPM: 
