@@ -500,8 +500,10 @@ Note: You need to define if you are going to use asset tag with the IP or its UU
 On the client side run the tpa script:
  # /var/tpa/tpa.sh
 
-====Using remote XML file ====
 
+====Using remote XML file ====
+Select  'Download from remote server' option.
+Type the URL where the XML file is stored.
 
 ====Using local XML file ====
 
