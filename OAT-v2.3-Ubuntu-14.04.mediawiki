@@ -159,7 +159,7 @@ Copy from '/boot/grub/grub.cfg' the section related to tboot 1.8.1 and paste thi
          echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
          module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
  }
-'''Note''': Be sure the variable 'savedefault' is in the new entry otherwise add it.
+'''Note:''' Be sure the variable 'savedefault' is in the new entry otherwise add it.
 
 Find the line related to the multiboot process and add this: 
  measure_nv=true
@@ -221,7 +221,7 @@ You need to run the bin file located in '$HOME/OpenAttestation/trust-agent/Trust
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/trust-agent/TrustAgentLinuxInstaller/target/TrustAgentLinuxInstaller-2.3.bin .
  # ./TrustAgentLinuxInstaller-2.3.bin
-Note: When you run the bin package, it will prompt to type the download username and password, you can get the two values from '/etc/intel/cloudsecurity/PrivacyCA.properties' on server side. <br>
+'''Note:''' When you run the bin package, it will prompt to type the download username and password, you can get the two values from '/etc/intel/cloudsecurity/PrivacyCA.properties' on server side. <br>
 
 After installing the bin package, you should make sure tagent service is running. If it is inactive, you must manually start it. 
 
@@ -237,7 +237,7 @@ Run the following commands:
 
 Example:
  # bash tagent_auto_install.sh --bin_path $HOME/TrustAgentLinuxInstaller-2.3.bin --ip 192.168.122.95 --port 8181 --pca_user admin --pca_passwd p2 --tpm_passwd 1111111111111111
-Note: If TPM's ownership has been taken, please run "/usr/local/bin/tagent fixek”   or “/etc/init.d/tagent fixek" to forcibly generate EC. 
+'''Note:''' If TPM's ownership has been taken, please run "/usr/local/bin/tagent fixek”   or “/etc/init.d/tagent fixek" to forcibly generate EC. 
 
 ===Start Agent Service in XenServer Client ===
 In case you want to try Citrix Xen, you need to install XenServer to make it work [http://downloadns.citrix.com.edgesuite.net/akdlm/8161/XenServer-6.2-measured-boot.iso XenServer-6.2-measured-boot.iso] 
@@ -344,7 +344,7 @@ Below are examples for each one:
  </default>
  </selections>
 
-Note: You need to define if you are going to use asset tag with the IP or its UUID because once you asset tag the first host, you must use the same criteria for upcoming hosts.
+'''Note:''' You need to define if you are going to use asset tag with the IP or its UUID because once you asset tag the first host, you must use the same criteria for upcoming hosts.
 
 ===Steps To Asset Tag A Host: ===
 On the client side run the tpa script:
@@ -376,7 +376,7 @@ At least OEM, OS, MLE, and HOST information should be added to Attestation Serve
  http://oatserver.*.com:8080/WhiteListPortal/home.html
  http://oatserver.*.com:8080/TrustDashBoard/home.html
 
-Notes: oatserver.*.com should be the host name of attestation server. 
+'''Note:''' oatserver.*.com should be the host name of attestation server. 
 
 OAT2.3 also provides command tools, these command tools can be used to create data in the console, for example, add OEM by executing follow command in the console, users can read "README" for more information. 
  bash oat_oem -a -h his8 '{"Name":"OEM1","Description":"Newdescription"}'
@@ -406,7 +406,7 @@ OAT2.3 also provides command tools, these command tools can be used to create da
  VMM Version: v123 
  Description: Test 
  Manifest List -> 18: CE796BD88E58890534CF6131571D5AF652293E55 
-Notes: "18" means PCR 18, the value could be got via "# cat /sys/.../pcrs" on oat agent system, but the space chars should be removed first. 
+'''Notes:''' "18" means PCR 18, the value could be got via "# cat /sys/.../pcrs" on oat agent system, but the space chars should be removed first. 
 * Click Add Mle button
 
 ====Add BIOS Type MLE ====
@@ -418,7 +418,7 @@ Notes: "18" means PCR 18, the value could be got via "# cat /sys/.../pcrs" on oa
  BIOS Version: v123 
  Description: Test 
  Manifest List -> 0: D8FE91C410E7A3F9CAD8C05F42AC2DDFF707902E 
-Notes: "0" means PCR 0, the value could be got via "# cat /sys/.../pcrs" on oat agent system, but the space chars should be removed first. 
+'''Notes:''' "0" means PCR 0, the value could be got via "# cat /sys/.../pcrs" on oat agent system, but the space chars should be removed first. 
 * Click Add Mle button
 
 ===Add HOST ===
@@ -431,7 +431,7 @@ http://oatserver.*.com:8080/TrustDashBoard/home.html
  OEM Vendor: OEM1 
  BIOS Info: New MLE1 v123 
  OS-VMM Info: OS1:v1|KVM:v123 
-Notes: by far, "IPAddress" and "Port" are not really used, so just leave a placeholder there. "HostName":"agent.*.com" should be the host name of the oat agent (same as what hostname cmd returns on the oat agent system). 
+'''Note:''' by far, "IPAddress" and "Port" are not really used, so just leave a placeholder there. "HostName":"agent.*.com" should be the host name of the oat agent (same as what hostname cmd returns on the oat agent system). 
 * Click Add Host button
 
 ===Query HOST ===
