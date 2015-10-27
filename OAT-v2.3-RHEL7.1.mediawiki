@@ -58,7 +58,7 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
 === System Requirement ===
 So far, the server installation has been verified on RHEL7.1.
 
-=== Firewall configuration ===
+=== Firewall Configuration ===
 Make sure TCP port 8181, 8080 are not blocked by firewall.<BR>
 RHEL7.1
  # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
@@ -83,7 +83,7 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
 Ensure that after compilation Jackson libraries version 1.9 or later are located in this path:
  $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib 
 
-===Automated deploy ===
+===Deploy ===
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_rhel.sh --mysql <passwd> --ip <IP of Server>
 
@@ -108,7 +108,7 @@ Client system must have TPM 1.2 compliant device with driver installed.
 * Go to Security -> Enable TPM.
 * Save changes and exit.
 
-=== Firewall configuration ===
+=== Firewall Configuration ===
 Make sure TCP port 9999, 9998 are not blocked by firewall.<BR>
 RHEL7.1
  # iptables -I INPUT 1 -p tcp --dport 9999 -j ACCEPT
@@ -188,8 +188,8 @@ Verify the new entry was added into '/boot/grub/grub.cfg'.
 
 Finally restart your host and select the boot entry you've specified to work with Asset Tag.
 
-===Installing pactched tpm tools ===
-To install the tpm tools you need to copy them first from your server where you compiled Open Attestation using scp or the way as you prefer:
+===Installing Pactched TPM tools ===
+To install the TPM tools you need to copy them first from your server where you compiled Open Attestation using scp or the way as you prefer:
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/deploy/intall-patched-tpm-tools.bin
 And then execute the binary:
@@ -340,7 +340,7 @@ On the client side run the tpa script:
  # /var/tpa/tpa.sh
 
 
-====Using remote XML file ====
+====Using Remote XML file ====
 Select  'Download from remote server' option. <br/>
 Type the URL where the XML file is stored. <br/>
 Write the URL of your OAT server where the endpoints are located. <br/>
