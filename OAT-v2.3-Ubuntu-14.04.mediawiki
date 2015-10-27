@@ -71,7 +71,7 @@ Install packages listed below:
  # apt-get install tomcat7 
  # apt-get install mysql-server
 
-===Automated Deploy ===
+===Deploy ===
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_ubuntu.sh --mysql <passwd> --ip <IP of Server>
 
