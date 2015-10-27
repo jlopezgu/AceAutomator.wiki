@@ -158,7 +158,7 @@ Copy from '/boot/grub/grub.cfg' the section related to tboot 1.8.1 and paste thi
          echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
          module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
  }
-Note: Be sure the variable 'savedefault' is in the new entry otherwise add it.
+'''Note''': Be sure the variable 'savedefault' is in the new entry otherwise add it.
 
 Find the line related to the multiboot process and add this: 
  measure_nv=true
