@@ -358,7 +358,7 @@ Write the URL of your OAT server where the endpoints are located. <br/>
  http://<OAT's server ip>:8080/AttestationService/resources
 Deploy the downloaded certificate. This will write the tags converted to SHA1 into the nv-ram.
 Reboot the client to refresh the asset tag status:
- # shutdown -r 1
+ # reboot
 This will write the nvram SHA1 tags into the PCR22.
 ====Using local XML File ====
 Select  'Local file' option. <br/>
@@ -367,7 +367,7 @@ Write the URL of your OAT's server where the endpoints are located. <br/>
  http://<OAT's server ip>:8080/AttestationService/resources
 Deploy the downloaded certificate. This will write the tags converted to SHA1 into the nv-ram.
 Reboot the client to refresh the asset tag status:
- # shutdown -r
+ # reboot
 This will write the nvram SHA1 tags into the PCR22.
 
 ==Examples ==
