@@ -5,9 +5,9 @@ The build environment has been validated in Ubuntu 14.04.
 
 ===Proxy Configuration Setup===
 If you build the package behind a firewall, you would need to setup following proxies in order to download source code and needed libraries. 
- # export http_proxy= http://<proxy_server>:<proxy_port>
- # export https_proxy= https://<proxy_server>:<proxy_port>
- # export ftp_proxy= ftp://<proxy_server>:<proxy_port>
+ # export http_proxy=http://<proxy_server>:<proxy_port>
+ # export https_proxy=https://<proxy_server>:<proxy_port>
+ # export ftp_proxy=ftp://<proxy_server>:<proxy_port>
 
 ===Install Required Packages===
  # apt-get install git maven
