@@ -504,8 +504,10 @@ On the client side run the tpa script:
 ====Using remote XML file ====
 Select  'Download from remote server' option. <br/>
 Type the URL where the XML file is stored. <br/>
-A Message will be displayed asking if you want to deploy the downloaded certificate. Click yes.
-
+A message will be displayed asking if you want to deploy the downloaded certificate.  <br/>
+Select yes. <br/>
+Select Ok. <br/>
+Finally rebook the host. <br/>
 ====Using local XML file ====
 
 Select if the tag XML file is local or remote.
