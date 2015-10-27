@@ -504,31 +504,22 @@ On the client side run the tpa script:
 ====Using remote XML file ====
 Select  'Download from remote server' option. <br/>
 Type the URL where the XML file is stored. <br/>
-Write the URL of your OAT's server where the endpoints are located. <br/>
+Write the URL of your OAT server where the endpoints are located. <br/>
  http://<OAT's server ip>:8080/AttestationService/resources
-A message will be displayed asking if you want to deploy the downloaded certificate.  <br/>
-Select yes. <br/>
-Select Ok. <br/>
-Finally reboot the host.
+Deploy the downloaded certificate. This will write the tags converted to SHA1 into the nv-ram.
+Reboot the client to refresh the asset tag status:
+ # shutdown -r
+This will write the nvram sha1 tags into the PCR22.
 ====Using local XML file ====
 Select  'Local' option. <br/>
 Select the XML file. <br/>
 Write the URL of your OAT's server where the endpoints are located. <br/>
  http://<OAT's server ip>:8080/AttestationService/resources
-A message will be displayed asking if you want to deploy the downloaded certificate.  <br/>
-Select yes. <br/>
-Select Ok. <br/>
-Finally reboot the host.
-----------------------------------------------------------------------------------------------
-Select if the tag XML file is local or remote.
-Select the xml's location.
-Write the URL of your OAT's server where the endpoints are located, example:
- http://<OAT's server ip>:8080/AttestationService/resources
-Deploy the downloaded certificate. This will write the tags converted to sha1 into the nv-ram.
+Deploy the downloaded certificate. This will write the tags converted to SHA1 into the nv-ram.
 Reboot the client to refresh the asset tag status:
  # shutdown -r
 This will write the nvram sha1 tags into the PCR22.
-----------------------------------------------------------------------------------------------
+
 ==Examples ==
 
 At least OEM, OS, MLE, and HOST information should be added to Attestation Server’s White List database. You can open the following two links to add a trusted host. 
