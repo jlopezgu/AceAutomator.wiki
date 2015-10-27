@@ -502,7 +502,7 @@ On the client side run the tpa script:
 
 
 ====Using remote XML file ====
-Select  'Download from remote server' option.
+Select  'Download from remote server' option. <br/>
 Type the URL where the XML file is stored.
 
 ====Using local XML file ====
