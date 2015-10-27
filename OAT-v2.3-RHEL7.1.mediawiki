@@ -2,21 +2,18 @@
 == Build ==
 === System Requirement ===
 The build environment has been validated in RHEL7.1.
+
 === Proxy Configuration Setup ===
 If you build the package behind a firewall, you would need to setup following proxies in order to download source code and needed libraries.
- # export http_proxy= http://<proxy_server>:<proxy_port>
- # export https_proxy= https://<proxy_server>:<proxy_port>
- # export ftp_proxy= ftp://<proxy_server>:<proxy_port>
+ # export http_proxy=http://<proxy_server>:<proxy_port>
+ # export https_proxy=https://<proxy_server>:<proxy_port>
+ # export ftp_proxy=ftp://<proxy_server>:<proxy_port>
 
 === Install Required Packages ===
  # yum install git maven
  # yum install java-1.7.0-openjdk
  # yum install zip make gcc-c++ makeself
 Note: For RHEL OS, the package ‘makeself’ is missing, you need download the SPRM and compile the package to install makeself.
-
-=== JDK Configuration ===
-Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted providers in $JAVA_HOME/jre/lib/security/java.security like this:
- security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
 === Download Source Code ===
 Use GIT to download the source code, suppose your code is located in the home directory.
@@ -27,6 +24,10 @@ Use GIT to download the source code, suppose your code is located in the home di
 If you plan to use the XenServer feature, you need download [http://downloadns.citrix.com.edgesuite.net/akdlm/7289/XenServer-6.2.0-SDK.zip XenServer-6.2.0-SDK.zip] from XenServer website, and copy xenserver-6.2.0-1.jar from zip to citrix-sdk directory.
  # unzip XenServer-6.2.0-SDK.zip
  # cp XenServer-SDK/XenServerJava/bin/xenserver-6.2.0-1.jar $HOME/OpenAttestation/services/citrix-sdk/
+
+=== JDK Configuration ===
+Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted providers in $JAVA_HOME/jre/lib/security/java.security like this:
+ security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
 === Build Source Code ===
 Open Attestation 2.3 uses maven tool to build source code. If the code is built behind the firewall, you need explicitly adjust "settings.xml" to add proxy for maven.
@@ -70,18 +71,9 @@ Install packages listed below:
  # yum install openssl
  # yum install openssl-devel
  # yum install unzip gcc
-Also install the following packages: <BR>
-Database system: MariaDB  5.5.44.<BR> 
-Java web application container: Tomcat 7.0. <br>
-Notes: You should install mariadb-server ,net-tools on RHEL7.1.
-
-=== JDK Configuration ===
-Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this:
- security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
-
-=== Web Container Configuration ===
-Ensure that after compilation Jackson libraries version 1.9 or later are located in this path:
- $HOME/OpenAttestation/services/AttestationService/target/AttestationService-{version}/WEB-INF/lib 
+ # yum install mariadb-server
+ # yum install tomcat
+ # yum install net-tools
 
 ===Deploy ===
  # cd $HOME/OpenAttestation/deploy
@@ -125,42 +117,47 @@ Install packages listed below:
  # yum install trousers
  # yum install dialog
 
-===Updating GRUB2 menu ===
+===Updating GRUB2 Menu ===
 This step is only needed if you plan on asset tagging your host. You need to modify the grub tool to allow OAT to write our tag certificate SHA-1 value to PCR22 on reboot (value written is obtained from nv-ram, which is updated when you run the tpa.sh script). Below are the steps in order to set up GRUB, you should be logged as root user:
- sudo update-grub
+ # update-grub
 
 First, make a backup copy of /etc/default/grub. In case something goes wrong, you can easily revert to the known-good copy:
- cp /etc/default/grub /etc/default/grub.bak
+ # cp /etc/default/grub /etc/default/grub.bak
 Then edit the file using vim or the text editor of your choice:
- sudo vim /etc/default/grub
-Update/Create these entries/values:
+ # vim /etc/default/grub
+Find the line that contains
+ GRUB_DEFAULT=0
+And set it to:
  GRUB_DEFAULT=saved
+Add a new entry:
  GRUB_SAVEDEFAULT=true
+Save the file and exit.
 
-Copy from /boot/grub/grub.cfg the section related to tboot 1.8.1 and paste this section into the  '/etc/grub.d/40_custom' file. Below is an example:
-  menuentry 'GNU/Linux, with tboot 1.8.1 and Linux 3.10.0-229.el7.x86_64' --class gnu-linux --class gnu --class os  --class tboot {
-         insmod part_msdos
+Copy from '/boot/grub/grub.cfg' the section related to tboot 1.8.1 and paste this section into the  '/etc/grub.d/40_custom' file. Below is an example:
+ menuentry 'Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
+        savedefault
+        insmod part_msdos
          insmod ext2
          set root='hd0,msdos1'
          if [ x$feature_platform_search_hint = xy ]; then
-           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1 --hint='hd0,msdos1'  68b93cff-56b1-4379-bec0-0994a0563067
+           search --no-floppy --fs-uuid --set=root --hint-bios=hd0,msdos1 --hint-efi=hd0,msdos1 --hint-baremetal=ahci0,msdos1  8be44679-ae31-4195-9a7f-e4fc6670f1bc
          else
-           search --no-floppy --fs-uuid --set=root 68b93cff-56b1-4379-bec0-0994a0563067
+           search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
          fi
          echo    'Loading tboot 1.8.1 ...'
          multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory
-         echo    'Loading Linux 3.10.0-229.el7.x86_64 ...'
-         module /boot/vmlinuz-3.10.0-229.el7.x86_64 /boot/vmlinuz-3.10.0-229.el7.x86_64 root=UUID=68b93cff-56b1-4379-bec0-0994a0563067 ro crashkernel=auto rhgb quiet  intel_iommu=on
+         echo    'Loading Linux 3.16.0-30-generic ...'
+         module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-   e4fc6670f1bc ro   intel_iommu=on
          echo    'Loading initial ramdisk ...'
-         module /boot/initramfs-3.10.0-229.el7.x86_64.img /boot/initramfs-3.10.0-229.el7.x86_64.img
+         module /boot/initrd.img-3.16.0-30-generic /boot/initrd.img-3.16.0-30-generic
          echo    'Loading sinit Xeon-5600-3500-SINIT-v1.1.bin ...'
          module /boot/Xeon-5600-3500-SINIT-v1.1.bin /boot/Xeon-5600-3500-SINIT-v1.1.bin
  }
 Note: Be sure the variable 'savedefault' is in the new entry otherwise add it.
 
 Find the line related to the multiboot process and add this: 
-measure_nv=true
-After these two changes the /etc/grub.d/40_custom file should look like this:
+ measure_nv=true
+After these two changes the '/etc/grub.d/40_custom' file should look like this:
  menuentry 'TCB-Protetion Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
          savedefault
          insmod part_msdos
