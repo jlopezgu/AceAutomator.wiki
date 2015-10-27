@@ -79,7 +79,7 @@ Install packages listed below:
 You need to increase the memory heap space to avoid one of the known issues, in order to change the java heap space follow these instructions:
 Edit the tomcat7 file.
  # nano /etc/default/tomcat7
-Look for JAVA_OPTS variable and set Xmx value to  “-Xmx1024m” and save the file.
+Look for JAVA_OPTS variable and set Xmx value to  '-Xmx1024m' and save the file.
 Restart tomcat server.
 
 ==Attestation Client Installation ==
