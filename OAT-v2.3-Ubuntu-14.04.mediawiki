@@ -214,7 +214,7 @@ Look for the tomcat7 server.xml  file (find / -name server.xml), you will use th
 Note: the password <SAML password> should be consistent with tomcat password from 'Create Attestation Server Certificate'. 
 
 ====Deploy The Web Services ====
-You need to copy the compiled war package to tomcat7 directory/webapps directory in following order (suppose the build server and attestation server is the same host). 
+You need to copy the compiled war package to <tomcat7 directory>/webapps directory in following order (suppose the build server and attestation server is the same host). 
  # cd $<tomcat7 directory>/webapps
  # cp $HOME/OpenAttestation/trust-agent/HisPrivacyCAWebServices2/target/HisPrivacyCAWebServices2.war HisPrivacyCAWebServices2.war
  # cp $HOME/OpenAttestation/services/WLMService/target/WLMService-2.3-core.war WLMService.war
