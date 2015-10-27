@@ -507,11 +507,16 @@ Type the URL where the XML file is stored. <br/>
 A message will be displayed asking if you want to deploy the downloaded certificate.  <br/>
 Select yes. <br/>
 Select Ok. <br/>
-Finally rebook the host. <br/>
+Finally reboot the host.
 ====Using local XML file ====
-
+Select  'Local' option. <br/>
+Type the path where the XML file is stored. <br/>
+A message will be displayed asking if you want to deploy the downloaded certificate.  <br/>
+Select yes. <br/>
+Select Ok. <br/>
+Finally reboot the host.
+----------------------------------------------------------------------------------------------
 Select if the tag XML file is local or remote.
-
 Select the xml's location.
 Write the URL of your OAT's server where the endpoints are located, example:
  http://<OAT's server ip>:8080/AttestationService/resources
@@ -519,7 +524,7 @@ Deploy the downloaded certificate. This will write the tags converted to sha1 in
 Reboot the client to refresh the asset tag status:
  # shutdown -r
 This will write the nvram sha1 tags into the PCR22.
-
+----------------------------------------------------------------------------------------------
 ==Examples ==
 
 At least OEM, OS, MLE, and HOST information should be added to Attestation Server’s White List database. You can open the following two links to add a trusted host. 
