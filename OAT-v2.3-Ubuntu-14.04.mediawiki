@@ -505,6 +505,7 @@ On the client side run the tpa script:
 Select  'Download from remote server' option. <br/>
 Type the URL where the XML file is stored. <br/>
 Write the URL of your OAT's server where the endpoints are located. <br/>
+ http://<OAT's server ip>:8080/AttestationService/resources
 A message will be displayed asking if you want to deploy the downloaded certificate.  <br/>
 Select yes. <br/>
 Select Ok. <br/>
@@ -513,6 +514,7 @@ Finally reboot the host.
 Select  'Local' option. <br/>
 Select the XML file. <br/>
 Write the URL of your OAT's server where the endpoints are located. <br/>
+ http://<OAT's server ip>:8080/AttestationService/resources
 A message will be displayed asking if you want to deploy the downloaded certificate.  <br/>
 Select yes. <br/>
 Select Ok. <br/>
