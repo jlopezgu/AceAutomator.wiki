@@ -234,7 +234,8 @@ The only thing that needs to be installed on the XenServer to make it work is th
 
 ==How to Reset the Client TPM Password==
 Uninstall or disable the tagent on boot up otherwise it would take ownership automatically on startup.
- # chkconfig –del tagent
+ # /etc/init.d/tagent uninstall
+ # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
 Clear TPM settings in BIOS, and make sure that TPM is neither owned nor enabled.
 Check the TPM status by the following commands
  # cat /sys/class/misc/tpm0/device/enabled
