@@ -1,7 +1,7 @@
 =Build and Install OpenAttestation (2.3)=
 == Build ==
 === System Requirement ===
-The build environment has been validated in RHEL7.1.
+The build environment has been validated in RHEL 7.1.
 
 === Proxy Configuration Setup ===
 If you build the package behind a firewall, you would need to setup following proxies in order to download source code and needed libraries.
@@ -57,11 +57,11 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
 
 == Attestation Server Installation ==
 === System Requirement ===
-So far, the server installation has been verified on RHEL7.1.
+So far, the server installation has been verified on RHEL 7.1.
 
 === Firewall Configuration ===
 Make sure TCP port 8181, 8080 are not blocked by firewall.<BR>
-RHEL7.1
+RHEL 7.1
  # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
  # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
 
@@ -102,7 +102,7 @@ Client system must have TPM 1.2 compliant device with driver installed.
 
 === Firewall Configuration ===
 Make sure TCP port 9999, 9998 are not blocked by firewall.<BR>
-RHEL7.1
+RHEL 7.1
  # iptables -I INPUT 1 -p tcp --dport 9999 -j ACCEPT
  # iptables -I INPUT 1 -p tcp --dport 9998 -j ACCEPT
 
