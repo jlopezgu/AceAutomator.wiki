@@ -78,7 +78,7 @@ Install packages listed below:
 '''Note:''' make sure to setup a database password for mariadb-server. Reboot your system after set mariadb's password.
 
 === Firewall Configuration ===
-Make sure TCP port 8181 and 8080 are not blocked by firewall.<BR>
+Make sure TCP ports 8181 and 8080 are not blocked by firewall.<BR>
  # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
  # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
 
