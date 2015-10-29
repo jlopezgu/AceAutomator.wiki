@@ -17,7 +17,7 @@ Go to this URL and look for makeself RPM.
  http://rpm.pbone.net/
 Download the file makeself into RHEL 7.1 and install the RPM using this command:
  # rpm -Uvh foo-1.0-1.i386.rpm
-'''Note:'''change the package name in the above command.
+'''Note:''' change the package name in the above command. <br/>
 Then install the following packages:
  # yum install git maven
  # yum install java-1.7.0-openjdk
