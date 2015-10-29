@@ -12,10 +12,13 @@ Execute the following commands.
  # export ftp_proxy=ftp://<proxy_server>:<proxy_port>
 
 === Install Required Packages ===
-The package ‘makeself’ is missing, you need download the SPRM and compile the package to install makeself.
+The package ‘makeself’ is missing, you need to download the RPM and compile the package to install makeself.
 Go to this URL and look for makeself RPM.
  http://rpm.pbone.net/
 Download the file makeself into RHEL 7.1.
+Install the RPM using this command:
+ # rpm -Uvh foo-1.0-1.i386.rpm
+Then install the following packages:
  # yum install git maven
  # yum install java-1.7.0-openjdk
  # yum install zip make gcc-c++ makeself
