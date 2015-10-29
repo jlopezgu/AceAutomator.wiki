@@ -5,10 +5,6 @@ The build environment has been validated in RHEL 7.1 licenced version.
 
 === Proxy Configuration Setup ===
 If you build the package behind a firewall, you would need to setup following proxies in order to download source code and needed libraries.
-Go to this URL and look for makeself RPM.
- http://rpm.pbone.net/
-Download the file makeself into RHEL 7.1.
-
 
 Execute the following commands.
  # export http_proxy=http://<proxy_server>:<proxy_port>
@@ -17,6 +13,9 @@ Execute the following commands.
 
 === Install Required Packages ===
 The package ‘makeself’ is missing, you need download the SPRM and compile the package to install makeself.
+Go to this URL and look for makeself RPM.
+ http://rpm.pbone.net/
+Download the file makeself into RHEL 7.1.
  # yum install git maven
  # yum install java-1.7.0-openjdk
  # yum install zip make gcc-c++ makeself
