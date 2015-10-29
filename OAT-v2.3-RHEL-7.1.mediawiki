@@ -67,11 +67,6 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
 === System Requirement ===
 So far, the server installation has been verified on RHEL 7.1 licensed version.
 
-=== Firewall Configuration ===
-Make sure TCP port 8181 and 8080 are not blocked by firewall.<BR>
- # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
- # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
-
 === Install Required Packages ===
 Install packages listed below:
  # yum install openssl
@@ -80,7 +75,13 @@ Install packages listed below:
  # yum install mariadb-server
  # yum install tomcat
  # yum install net-tools
-'''Note:'''make sure to setup a database password for mariadb-server.
+'''Note:''' make sure to setup a database password for mariadb-server. Reboot your system after setted mariadb's password.
+
+=== Firewall Configuration ===
+Make sure TCP port 8181 and 8080 are not blocked by firewall.<BR>
+ # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
+ # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
+
 ===Deploy ===
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_rhel.sh --mysql <passwd> --ip <IP of Server>
