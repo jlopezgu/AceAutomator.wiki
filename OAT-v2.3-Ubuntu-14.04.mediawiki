@@ -102,7 +102,7 @@ Client system must have TPM 1.2 compliant device with driver installed.
 * Save changes and exit.
 
 ===Firewall Configuration ===
-Make sure TCP port 9999 and 9998 are not blocked by firewall.
+Make sure TCP ports 9999 and 9998 are not blocked by firewall.
  # ufw allow 9999
  # ufw allow 9998
 
