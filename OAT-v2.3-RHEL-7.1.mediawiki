@@ -65,7 +65,7 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
 
 == Attestation Server Installation ==
 === System Requirement ===
-So far, the server installation has been verified on RHEL 7.1.
+So far, the server installation has been verified on RHEL 7.1 licenced version.
 
 === Firewall Configuration ===
 Make sure TCP port 8181, 8080 are not blocked by firewall.<BR>
