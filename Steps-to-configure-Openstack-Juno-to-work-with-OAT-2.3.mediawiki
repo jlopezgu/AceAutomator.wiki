@@ -1,22 +1,31 @@
-1. Have openstack environment setup ready, with at least 2 compute nodes
+The integration between Openstack Juno and OAT 2.3 has been tested using an Openstack controller on Ubuntu 14.04. We  highly recommend to backup the Openstack controller before executing this procedure, in case you want to revert the changes.
 
-2. Have OAT appraiser service ready on a server and add one compute node as trusted host
+1. Have an Openstack environment setup ready, with at least 2 compute nodes.
 
-3. Run the next command:
+2. Have an OAT appraiser service ready on a server and add at least two compute nodes as trusted hosts. '''Note:''' These compute nodes should be the same used in the step 1.
+
+3. Copy from the OAT Server into the Openstack controller node this file '$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz'.
+
+4. Login as a root into the Openstack controller node.
+
+5. Run the next command:
  # openssl s_client -connect 10.1.70.164:8181 | tee /etc/nova/ssl.crt
 
-4. Make the install script executable.
+6. Make the install script copied in step 3 executable.
  # chmod +x juno-oat-openstack-exensions-release.tgz
 
-5. Extract the package using tar xvzf.
+7. Extract the package using tar xvzf.
  # tar xvzf "juno-oat-openstack-exensions-release.tgz"
 
-6. Go into the tidrectory that was just created
+8. Go into the tidrectory that was just created
  # cd juno-oat-openstack-exensions-release
 
-7. Remove Ubuntu OpenStack Themes
+9. Remove Ubuntu OpenStack Themes.
  # apt-get remove --purge openstack-dashboard-ubuntu-theme
-Note: Before applying the patch, please update nova_settings and horizon_settings files to change Attestation server IP and acces credentials.
+'''Note:''' Before applying the patch, please update nova_settings and horizon_settings files to change the Attestation server IP. This IP should be the one of the OAT server.
 
-8. Now run the install script
+10. Now run the install script.
  # ./setup
+
+11. Now log into the Horizon dashboard. You should be able to see these changes:
+* XXXXXXX
