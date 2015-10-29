@@ -1,7 +1,7 @@
 =Build and Install OpenAttestation (2.3)=
 == Build ==
 === System Requirement ===
-The build environment has been validated in RHEL 7.1.
+The build environment has been validated in RHEL 7.1 licenced version.
 
 === Proxy Configuration Setup ===
 If you build the package behind a firewall, you would need to setup following proxies in order to download source code and needed libraries.
@@ -10,10 +10,12 @@ If you build the package behind a firewall, you would need to setup following pr
  # export ftp_proxy=ftp://<proxy_server>:<proxy_port>
 
 === Install Required Packages ===
+The package ‘makeself’ is missing, you need download the SPRM and compile the package to install makeself.
  # yum install git maven
  # yum install java-1.7.0-openjdk
  # yum install zip make gcc-c++ makeself
-'''Note:''' For RHEL OS, the package ‘makeself’ is missing, you need download the SPRM and compile the package to install makeself.
+ # wget 
+
 
 === Download Source Code ===
 Use GIT to download the source code, suppose your code is located in the home directory.
