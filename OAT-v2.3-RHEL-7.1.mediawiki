@@ -74,7 +74,6 @@ Make sure TCP port 8181 and 8080 are not blocked by firewall.<BR>
 
 === Install Required Packages ===
 Install packages listed below:
- # yum install java-1.7.0-openjdk
  # yum install openssl
  # yum install openssl-devel
  # yum install unzip gcc
