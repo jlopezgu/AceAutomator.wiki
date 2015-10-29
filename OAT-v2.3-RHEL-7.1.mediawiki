@@ -75,7 +75,7 @@ Install packages listed below:
  # yum install mariadb-server
  # yum install tomcat
  # yum install net-tools
-'''Note:''' make sure to setup a database password for mariadb-server. Reboot your system after setted mariadb's password.
+'''Note:''' make sure to setup a database password for mariadb-server. Reboot your system after set mariadb's password.
 
 === Firewall Configuration ===
 Make sure TCP port 8181 and 8080 are not blocked by firewall.<BR>
