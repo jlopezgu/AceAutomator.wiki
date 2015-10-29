@@ -80,7 +80,7 @@ Install packages listed below:
  # yum install mariadb-server
  # yum install tomcat
  # yum install net-tools
-
+'''Note:'''make sure to setup a database password for mariadb-server.
 ===Deploy ===
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_rhel.sh --mysql <passwd> --ip <IP of Server>
