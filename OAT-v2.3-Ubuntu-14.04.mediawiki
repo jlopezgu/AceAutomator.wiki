@@ -58,7 +58,7 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
 So far, the server installation has been verified on Ubuntu14.04. 
 
 ===Firewall Configuration===
-Make sure TCP port 8181 and 8080 are not blocked by firewall.
+Make sure TCP ports 8181 and 8080 are not blocked by firewall.
  # ufw allow 8181
  # ufw allow 8080
 
