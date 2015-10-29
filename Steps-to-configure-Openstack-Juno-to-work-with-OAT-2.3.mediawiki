@@ -1,6 +1,6 @@
 The integration between Openstack Juno and OAT 2.3 has been tested using an Openstack controller on Ubuntu 14.04. We  highly recommend to backup the Openstack controller before executing this procedure, in case you want to revert the changes.
 
-1. Have an Openstack environment setup ready, with at least 2 compute nodes.
+1. Have an Openstack environment setup ready, with at least 2 compute nodes and with the Horizon dashboard installed.
 
 2. Have an OAT appraiser service ready on a server and add at least two compute nodes as trusted hosts. '''Note:''' These compute nodes should be the same used in the step 1.
 
