@@ -136,7 +136,7 @@ To install the TPM tools you need to copy them first from your server where you 
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/deploy/extras/install-patched-tpm-tools.bin .
 And then execute the binary:
- # ./intall-patched-tpm-tools.bin
+ # ./install-patched-tpm-tools.bin
 
 ===Updating GRUB2 Menu ===
 This step is only needed if you plan on asset tagging your host. You need to modify the grub tool to allow OAT to write our tag certificate SHA-1 value to PCR22 on reboot (value written is obtained from nv-ram, which is updated when you run the tpa.sh script). Below are the steps in order to set up GRUB, you should be logged as root user:
