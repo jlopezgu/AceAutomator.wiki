@@ -215,7 +215,7 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
 
 
 ===Start Agent Service in General Client ===
-If you installed client package before, you should uninstall it. 
+If you installed the Trust Agent before, you should uninstall it. 
  # /etc/init.d/tagent uninstall
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
 
