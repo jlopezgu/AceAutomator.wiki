@@ -77,11 +77,6 @@ Install packages listed below:
  # yum install net-tools
 '''Note:''' make sure to setup a database password for mariadb-server. Reboot your system after set mariadb's password.
 
-=== Firewall Configuration ===
-Make sure TCP ports 8181 and 8080 are not blocked by firewall.<BR>
- # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
- # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
-
 ===Deploy ===
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_rhel.sh --mysql <passwd> --ip <IP of Server>
@@ -214,6 +209,10 @@ Finally restart your host and select the boot entry you've specified to work wit
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in $JAVA_HOME/jre/lib/security/java.security like this: <br>
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
+=== Firewall Configuration ===
+Make sure TCP ports 8181 and 8080 are not blocked by firewall.<BR>
+ # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
+ # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
 
 ===Start Agent Service in General Client ===
 If you installed the Trust Agent before, you should uninstall it. 
