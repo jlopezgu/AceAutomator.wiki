@@ -154,7 +154,7 @@ Add a new entry:
  GRUB_SAVEDEFAULT=true
 Save the file and exit.
 
-Copy from '/boot/grub/grub.cfg' the section related to tboot 1.8.1 and paste this section into the  '/etc/grub.d/40_custom' file. Below is an example:
+Copy from '/boot/grub2/grub.cfg' the section related to tboot 1.8.1 and paste this section into the  '/etc/grub.d/40_custom' file. Below is an example:
  menuentry 'Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
         savedefault
         insmod part_msdos
@@ -202,7 +202,7 @@ After these two changes the '/etc/grub.d/40_custom' file should look like this:
 Update grub:
  # update-grub
 
-Verify the new entry was added into '/boot/grub/grub.cfg'.
+Verify the new entry was added into '/boot/grub2/grub.cfg'.
 
 Finally restart your host and select the boot entry you've specified to work with Asset Tag.
 
