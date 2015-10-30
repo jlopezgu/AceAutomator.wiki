@@ -268,7 +268,7 @@ Compress a new zip package with the updated TPM password
 On the client side, 
 If the tagent's already installed, remove the current installation by the following commands:
  # /etc/init.d/tagent uninstall
- # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/* 
+ # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/* 
 
 Clear TPM settings in BIOS, and make sure that TPM is enabled but not owned.
 Check the TPM status by the following commands
