@@ -254,7 +254,7 @@ In case you want to try Citrix Xen, you need to install XenServer to make it wor
 
 ==How to Reset the Client TPM Password==
 ===Server side ===
-On the server side, the TPM password has to be modified for the change.
+The TPM password has to be modified for the change.
 Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
  # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your new TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
 
@@ -267,7 +267,6 @@ Compress a new zip package with the updated TPM password
  # mv clientfiles.zip ../
 
 ===Client side ===
-On the client side, 
 If the trust agent is already installed, remove the current installation by executing the following commands:
  # /etc/init.d/tagent uninstall
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/* 
