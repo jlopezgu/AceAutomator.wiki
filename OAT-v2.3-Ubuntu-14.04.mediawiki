@@ -276,7 +276,7 @@ Check the TPM status by executing the following commands:
  # cat /sys/class/misc/tpm0/device/owned 
 
 Install the trust agent on the client
- # ./ TrustAgentLinuxInstaller-2.3.bin
+ # bash tagent_auto_install.sh --bin_path <Path to TrustAgentLinuxInstaller-*.bin> --ip <Server ip> --port <Server port> --pca_user <PCA User name> --pca_passwd <PCA passwd> --tpm_passwd <New TPM passwd> 
 
 ==Asset Tag Client Installation ==
 The asset Tag Management service leverages Intel TXT-enabled processors to securely write Administrator-defined descriptors to the hardware. These values can be made visible in the datacenter by using Open Attestation server. 
