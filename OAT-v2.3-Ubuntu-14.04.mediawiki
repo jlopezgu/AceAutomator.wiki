@@ -255,13 +255,13 @@ In case you want to try Citrix Xen, you need to install XenServer to make it wor
 ==How to Reset the Client TPM Password==
 ===Server side ===
 The TPM password has to be modified for the change.
-Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
+Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties.
  # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your new TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
 
 Back up the original zip package.
 
  # cp /etc/intel/cloudsecurity/clientfiles.zip /etc/intel/cloudsecurity/clientfiles_bak.zip
-Compress a new zip package with the updated TPM password
+Compress a new zip package with the updated TPM password.
  # cd /etc/intel/cloudsecurity/clientfiles
  # zip clientfiles.zip *
  # mv clientfiles.zip ../
@@ -276,7 +276,7 @@ Check the TPM status by executing the following commands:
  # cat /sys/class/misc/tpm0/device/enabled
  # cat /sys/class/misc/tpm0/device/owned 
 
-Install the trust agent on the client
+Install the trust agent on the client.
  # bash tagent_auto_install.sh --bin_path <Path to TrustAgentLinuxInstaller-*.bin> --ip <Server ip> --port <Server port> --pca_user <PCA User name> --pca_passwd <PCA passwd> --tpm_passwd <replace with your new TPM password> 
 
 ==Asset Tag Client Installation ==
