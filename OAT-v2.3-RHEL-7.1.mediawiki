@@ -72,7 +72,7 @@ So far, the server installation has been verified on RHEL 7.1 licensed version.
 Make sure TCP ports 8181 and 8080 are not blocked by firewall.<BR>
  # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
  # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
-'''Note:''' after each host reboot the settings above need to be reset.
+'''Note:''' after each server reboot the settings above need to be reset.
 
 === Install Required Packages ===
 Install packages listed below:
