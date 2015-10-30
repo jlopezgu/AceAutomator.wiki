@@ -102,11 +102,6 @@ Client system must have TPM 1.2 compliant device with driver installed.
 ** Trusted Execution Technology (TXT).
 * Save changes and exit.
 
-===Firewall Configuration ===
-Make sure TCP ports 9999 and 9998 are not blocked by firewall.
- # ufw allow 9999
- # ufw allow 9998
-
 ===Install Required Packages ===
 Install packages listed below: 
  # apt-get install openjdk-7-jdk
@@ -214,6 +209,11 @@ And then execute the binary:
 ===JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in '$JAVA_HOME/jre/lib/security/java.security' like this: 
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
+
+===Firewall Configuration ===
+Make sure TCP ports 9999 and 9998 are not blocked by firewall.
+ # ufw allow 9999
+ # ufw allow 9998
 
 ===Start Agent Service in General Client ===
 If you installed the Trust Agent before, you should uninstall it. 
