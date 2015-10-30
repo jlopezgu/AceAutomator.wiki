@@ -205,7 +205,7 @@ To install the tpm tools you need to copy them first from your server where you 
  # cd $HOME
  # scp <server ip>:$HOME/OpenAttestation/deploy/extras/install-patched-tpm-tools.bin .
 And then execute the binary:
- # ./install-patched-tpm-tools-2.3.bin
+ # ./install-patched-tpm-tools.bin
 
 ===JDK Configuration ===
 Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the list of trusted in '$JAVA_HOME/jre/lib/security/java.security' like this: 
