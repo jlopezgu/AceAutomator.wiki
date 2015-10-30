@@ -203,7 +203,7 @@ After the changes the '/etc/grub.d/40_custom' file should look like this:
  }
 
 Update grub:
- # update-grub
+ # grub2-mkconfig -o /boot/grub2/grub.cfg
 
 Verify the new entry was added into '/boot/grub2/grub.cfg'.
 
