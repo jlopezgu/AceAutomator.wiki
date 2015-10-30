@@ -243,7 +243,7 @@ Run the following commands:
 
 Example:
  # bash tagent_auto_install.sh --bin_path $HOME/TrustAgentLinuxInstaller-2.3.bin --ip 192.168.122.95 --port 8181 --pca_user admin --pca_passwd p2 --tpm_passwd 1111111111111111
-'''Note:''' If you are having issues related with the TPM ownership, please run "/usr/local/bin/tagent fixek”   or “/etc/init.d/tagent fixek" to forcibly generate EC (Endorsement Credential). 
+'''Note:''' If you are having issues related with the TPM ownership, please run "/usr/local/bin/tagent fixek”   or “/etc/init.d/tagent fixek" to forcibly generate Endorsement Credential (EC).
 
 === Start Agent Service in XenServer Client ===
 The only thing that needs to be installed on the XenServer to make it work is the [http://downloadns.citrix.com.edgesuite.net/akdlm/8161/XenServer-6.2-measured-boot.iso XenServer-6.2-measured-boot.iso]
