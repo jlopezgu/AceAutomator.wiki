@@ -271,7 +271,7 @@ If the tagent's already installed, remove the current installation by the follow
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/* 
 
 Clear TPM ownership in BIOS, and make sure that TPM is enabled but not owned.
-Check the TPM status by the following commands:
+Check the TPM status by executing the following commands:
  # cat /sys/class/misc/tpm0/device/enabled
  # cat /sys/class/misc/tpm0/device/owned 
 Set the TPM password
