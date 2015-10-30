@@ -141,7 +141,7 @@ Save the file and exit.
 
 Copy from '/boot/grub/grub.cfg' the section related to tboot 1.8.1 and paste this section into the  '/etc/grub.d/40_custom' file. Below is an example:
  menuentry 'Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
-        '''savedefault'''
+        <b>savedefault</b>
         insmod part_msdos
          insmod ext2
          set root='hd0,msdos1'
