@@ -253,7 +253,7 @@ In case you want to try Citrix Xen, you need to install XenServer to make it wor
  # ./install.sh
 
 ==How to Reset the Client TPM Password==
-On the server side, the TPM password template has to be modified for the change.
+On the server side, the TPM password has to be modified for the change.
 Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
  # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
 
@@ -266,12 +266,9 @@ Compress a new zip package with the updated TPM password
  # mv clientfiles.zip ../
 
 On the client side, 
-If the tagent's already installed, remove the current installation by 
- # service tagent uninstall
-
-Uninstall or disable the tagent on boot up otherwise it would take ownership automatically on startup.
- # /etc/init.d/tagent uninstall
+If the tagent's already installed, remove the current installation by the following commands:
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/*
+ # service tagent uninstall
 
 Clear TPM settings in BIOS, and make sure that TPM is enabled but not owned.
 Check the TPM status by the following commands
