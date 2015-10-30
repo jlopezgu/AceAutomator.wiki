@@ -141,7 +141,7 @@ Save the file and exit.
 
 Copy from '/boot/grub/grub.cfg' the section related to tboot 1.8.1 and paste this section into the  '/etc/grub.d/40_custom' file. Below is an example:
  menuentry 'Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
-        savedefault
+        '''savedefault'''
         insmod part_msdos
          insmod ext2
          set root='hd0,msdos1'
@@ -175,7 +175,7 @@ After these two changes the '/etc/grub.d/40_custom' file should look like this:
            search --no-floppy --fs-uuid --set=root 8be44679-ae31-4195-9a7f-e4fc6670f1bc
          fi
          echo    'Loading tboot 1.8.1 ...'
-         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory measure_nv=true
+         multiboot       /boot/tboot.gz /boot/tboot.gz logging=serial,vga,memory '''measure_nv=true'''
          echo    'Loading Linux 3.16.0-30-generic ...'
          module /boot/vmlinuz-3.16.0-30-generic /boot/vmlinuz-3.16.0-30-generic root=UUID=8be44679-ae31-4195-9a7f-e4fc6670f1bc ro   intel_iommu=on
          echo    'Loading initial ramdisk ...'
