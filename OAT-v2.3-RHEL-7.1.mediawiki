@@ -148,7 +148,7 @@ Then edit the file using vim or the text editor of your choice:
  # nano /etc/default/grub
 Find the line that contains:
  GRUB_DEFAULT
-And makes sure it is set to:
+And make sure it is set to:
  GRUB_DEFAULT=saved
 Add a new entry:
  GRUB_SAVEDEFAULT=true
