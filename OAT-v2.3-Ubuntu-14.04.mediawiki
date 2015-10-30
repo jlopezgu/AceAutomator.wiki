@@ -274,16 +274,8 @@ Clear TPM ownership in BIOS, and make sure that TPM is enabled but not owned.
 Check the TPM status by executing the following commands:
  # cat /sys/class/misc/tpm0/device/enabled
  # cat /sys/class/misc/tpm0/device/owned 
-Set the TPM password
- # tpm_takeownership -z 
- # <Input the new TPM password>
-Now the TPM password is set and it could be verified by executing 
- # tpm_getpubek
- # <The TPM Password>
- # The public key will be displayed 
-Update the TPM password in OAT
 
-Install the tagent on the client
+Install the trust agent on the client
  # ./ TrustAgentLinuxInstaller-2.3.bin
 
 ==Asset Tag Client Installation ==
