@@ -140,7 +140,7 @@ And then execute the binary:
 
 ===Updating GRUB2 Menu ===
 This step is only needed if you plan on asset tagging your host. You need to modify the grub tool to allow OAT to write our tag certificate SHA-1 value to PCR22 on reboot (value written is obtained from nv-ram, which is updated when you run the tpa.sh script). Below are the steps in order to set up GRUB, you should be logged as root user:
- # update-grub
+ # grub2-mkconfig -o /boot/grub2/grub.cfg
 
 First, make a backup copy of /etc/default/grub. In case something goes wrong, you can easily revert to the known-good copy:
  # cp /etc/default/grub /etc/default/grub.bak
