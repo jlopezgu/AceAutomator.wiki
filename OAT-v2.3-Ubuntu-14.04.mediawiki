@@ -86,6 +86,12 @@ Restart tomcat serve:
 ==Attestation Client Installation ==
 In order to work with OAT client must have enabled TPM/TXT in BIOS. Below is an example to enable Intel TXT/TPM: 
 
+===Enable Intel® TPM in BIOS ===
+Client system must have TPM 1.2 compliant device with driver installed.
+* Enter to the BIOS.
+* Go to Security -> Enable TPM.
+* Save changes and exit.
+
 ===Enable Intel® TXT in BIOS ===
 * Enter to the BIOS.
 * Go to Security -> System Security, enable the following:
@@ -93,12 +99,6 @@ In order to work with OAT client must have enabled TPM/TXT in BIOS. Below is an 
 ** Virtualiztion Technology (VT).
 ** Embeded Security Device.
 ** Trusted Execution Technology (TXT).
-* Save changes and exit.
-
-===Enable Intel® TPM in BIOS ===
-Client system must have TPM 1.2 compliant device with driver installed.
-* Enter to the BIOS.
-* Go to Security -> Enable TPM.
 * Save changes and exit.
 
 ===Firewall Configuration ===
