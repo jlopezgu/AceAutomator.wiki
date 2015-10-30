@@ -215,6 +215,7 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
 Make sure TCP ports 9999 and 9998 are not blocked by firewall.
  # ufw allow 9999
  # ufw allow 9998
+'''Note:''' after each host reboot the settings above need to be reset.
 
 ===Start Agent Service in General Client ===
 If you installed the Trust Agent before, you should uninstall it. 
