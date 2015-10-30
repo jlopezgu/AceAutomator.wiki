@@ -61,6 +61,7 @@ So far, the server installation has been verified on Ubuntu14.04.
 Make sure TCP ports 8181 and 8080 are not blocked by firewall.
  # ufw allow 8181
  # ufw allow 8080
+'''Note:''' after each host reboot the settings above need to be reset.
 
 ===Install Required Packages ===
 Install packages listed below: 
