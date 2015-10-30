@@ -120,8 +120,15 @@ Install packages listed below:
  # yum groupinstall "Virtualization" "Virtualization Tools" "Virtualization Client" "Virtualization Platform"
  # yum groupinstall "Virtualization" "Debugging Tools" "System administration tools" "Java Base" "PHP Support" "Misc" "Virtualization Client"
  # yum install virt-manager python-virtinst libvirt-python
- # yum install trousers
+ # yum install tboot
  # yum install dialog
+
+===TCG (Trusted Computing Group) Software Stack installation ===
+Login as root user and install trousers with the next commands:
+ # yum install trousers
+
+Run the TCSD daemon in the background:
+ # tcsd
 
 ===Updating GRUB2 Menu ===
 This step is only needed if you plan on asset tagging your host. You need to modify the grub tool to allow OAT to write our tag certificate SHA-1 value to PCR22 on reboot (value written is obtained from nv-ram, which is updated when you run the tpa.sh script). Below are the steps in order to set up GRUB, you should be logged as root user:
