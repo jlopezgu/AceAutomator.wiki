@@ -97,7 +97,7 @@ Client system must have TPM 1.2 compliant device with driver installed.
 * Enter to the BIOS.
 * Go to Security -> Enable TPM.
 * Save changes and exit.
-'''Note:''' if TPM was enabled before you should clear the ownership and enable the TPM again.
+'''Note:''' if TPM was enabled before you should clear the ownership and enable TPM again.
 
 ===Enable Intel® TXT in BIOS ===
 * Enter to the BIOS.
