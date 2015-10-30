@@ -67,10 +67,9 @@ Open Attestation 2.3 uses maven tool to build source code. If the code is built 
 === System Requirement ===
 So far, the server installation has been verified on RHEL 7.1 licensed version.
 
-=== Firewall Configuration ===
-Make sure TCP ports 9999 and 9998 are not blocked by firewall.<BR>
- # iptables -I INPUT 1 -p tcp --dport 9999 -j ACCEPT
- # iptables -I INPUT 1 -p tcp --dport 9998 -j ACCEPT
+Make sure TCP ports 8181 and 8080 are not blocked by firewall.<BR>
+ # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
+ # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
 
 === Install Required Packages ===
 Install packages listed below:
@@ -210,9 +209,10 @@ Open Attestation 2.3 uses Bouncycastle JCE provider, add the provider to the lis
  security.provider.10=org.bouncycastle.jce.provider.BouncyCastleProvider
 
 === Firewall Configuration ===
-Make sure TCP ports 8181 and 8080 are not blocked by firewall.<BR>
- # iptables -I INPUT 1 -p tcp --dport 8181 -j ACCEPT
- # iptables -I INPUT 1 -p tcp --dport 8080 -j ACCEPT
+Make sure TCP ports 9999 and 9998 are not blocked by firewall.<BR>
+ # iptables -I INPUT 1 -p tcp --dport 9999 -j ACCEPT
+ # iptables -I INPUT 1 -p tcp --dport 9998 -j ACCEPT
+=== Firewall Configuration ===
 
 ===Start Agent Service in General Client ===
 If you installed the Trust Agent before, you should uninstall it. 
