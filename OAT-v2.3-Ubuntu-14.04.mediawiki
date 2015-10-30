@@ -255,7 +255,7 @@ In case you want to try Citrix Xen, you need to install XenServer to make it wor
 ==How to Reset the Client TPM Password==
 On the server side, the TPM password has to be modified for the change.
 Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
- # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
+ # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your new TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
 
 Back up the original zip package.
 
