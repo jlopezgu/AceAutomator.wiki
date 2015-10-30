@@ -266,7 +266,7 @@ Compress a new zip package with the updated TPM password
  # mv clientfiles.zip ../
 
 On the client side, 
-If the tagent's already installed, remove the current installation by the following commands:
+If the trust agent is already installed, remove the current installation by executing the following commands:
  # /etc/init.d/tagent uninstall
  # rm -rf /etc/intel/cloudsecurity/* /opt/intel/cloudsecurity/* 
 
