@@ -176,7 +176,7 @@ Copy from '/boot/grub2/grub.cfg' the menuentry section related to tboot 1.8.1 an
  }
 '''Note:''' Be sure the variable 'savedefault' is in the new entry otherwise add it.
 
-Find the line related to the multiboot process and add this: 
+Find the line related to the multiboot process and add this parameter at the end of the line:
  measure_nv=true
 After these two changes the '/etc/grub.d/40_custom' file should look like this:
  menuentry 'TCB-Protetion Ubuntu GNU/Linux, with tboot 1.8.1 and Linux 3.16.0-30-generic' --class ubuntu --class gnu-linux --class gnu --class os --class tboot {
