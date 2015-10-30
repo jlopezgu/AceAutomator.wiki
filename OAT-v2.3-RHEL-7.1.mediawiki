@@ -90,7 +90,16 @@ Make sure TCP ports 8181 and 8080 are not blocked by firewall.<BR>
 TBD
 
 ==Attestation Client Installation ==
-In order to work with OAT client must have enabled TPM/TXT in BIOS. Below is an example to enable Intel TXT/TPM: 
+In order to work with OAT client must have enabled TPM/TXT in BIOS. Below is an example to enable Intel TXT/TPM. I order to work properly with OAT client, you need to install the required packages in RHEL: 
+* Java platform.
+* Performance Tools.
+* Virtualization Client.
+* Virtualization Hipervisor.
+* Virtualization Tools.
+* Compatibility Libraries.
+* Development Tools.
+* Security Tools.
+* Packages available.
 
 ===Enable Intel® TXT in BIOS ===
 * Enter to the BIOS.
