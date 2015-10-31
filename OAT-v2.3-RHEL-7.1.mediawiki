@@ -259,6 +259,7 @@ Before to reset the password on the client is necessary to change the TPM passwo
 The TPM password has to be modified for the change.
 Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties.
  # sed -i 's/TpmOwnerAuth = <old TPM password>/TpmOwnerAuth =<replace with your new TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
+The first time you install OAT the default TPM password is: "1111111111111111111111111111111111111111"
 
 Back up the original zip package.
 
