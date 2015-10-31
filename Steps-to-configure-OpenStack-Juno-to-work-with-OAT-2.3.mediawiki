@@ -12,14 +12,14 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
 2. Copy from the OAT Server into the OpenStack controller node this file '$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz'. 
  scp <OAT server ip>:$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz .
 
-3. Run the next command:
+3. Run this command:
  # openssl s_client -connect <OAT server ip>:8181 | tee /etc/nova/ssl.crt
 '''Note:''' this command should take few minutes to be completed.
 
 4. Extract the package using tar xvzf.
  # tar xvzf "juno-oat-openstack-exensions-release.tgz"
 
-5. Go into the tidrectory that was just created
+5. Go into the directory that was just created.
  # cd juno-oat-openstack-exensions-release
 
 6. Remove Ubuntu OpenStack Themes.
