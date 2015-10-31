@@ -2,9 +2,9 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
 
 ==Prerequisites ==
 
-Have an OpenStack environment setup ready, with at least 2 compute nodes and with the Horizon dashboard installed.
+* Have an OpenStack environment setup ready, with at least 2 compute nodes and with the Horizon dashboard installed.
 
-Have an OAT appraiser service ready on a server and add at least two compute nodes as trusted hosts. '''Note:''' These compute nodes should be the same used in the step 1.
+* Have an OAT appraiser service ready on a server and add at least two compute nodes as trusted hosts. '''Note:''' These compute nodes should be the same used in the step 1.
 
 ==Steps ==
 1. Copy from the OAT Server into the OpenStack controller node this file '$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz'. 
