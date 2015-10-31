@@ -258,8 +258,7 @@ Before to reset the password on the client is necessary to change the TPM passwo
 ===Server side ===
 The TPM password has to be modified for the change.
 Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties.
- # sed -i 's/TpmOwnerAuth = <old TPM password>/TpmOwnerAuth =<replace with your new TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
-'''Note:''' The first time you install OAT the default TPM password is: "1111111111111111111111111111111111111111"
+ # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your new TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
 
 Back up the original zip package.
 
@@ -284,7 +283,8 @@ Install the trust agent on the client.
 
 You will also need to modify the "tpa.sh" script with your new TPM password. 
 
- # sed -i 's/export TPM_OWNER_SECRET=1111111111111111111111111111111111111111/export TPM_OWNER_SECRET=<replace with your new TPM password>/g' /var/tpa/tpa.sh 
+ # sed -i 's/export TPM_OWNER_SECRET=<old TPM password>/export TPM_OWNER_SECRET=<replace with your new TPM password>/g' /var/tpa/tpa.sh 
+'''Note:''' The first time you install OAT the default TPM password is: "1111111111111111111111111111111111111111"
 
 ==Asset Tag Client Installation ==
 The asset Tag Management service leverages Intel TXT-enabled processors to securely write Administrator-defined descriptors to the hardware. These values can be made visible in the datacenter by using Open Attestation server. 
