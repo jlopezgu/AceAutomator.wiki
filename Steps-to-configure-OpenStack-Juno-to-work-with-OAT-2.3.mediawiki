@@ -14,7 +14,7 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
 
 3. Run this command:
  # openssl s_client -connect <OAT server ip>:8181 | tee /etc/nova/ssl.crt
-'''Note:''' this command should take few minutes to be completed.
+'''Note:''' this command could take a few minutes to be completed.
 
 4. Extract the package using tar xvzf.
  # tar xvzf "juno-oat-openstack-exensions-release.tgz"
