@@ -24,10 +24,11 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
 
 6. Remove the Ubuntu OpenStack themes if they are still present.
  # apt-get remove --purge openstack-dashboard-ubuntu-theme
-'''Note:''' Before applying the patch, please update nova_settings and horizon_settings files to change the Attestation server IP. This IP should be the one of the OAT server.
 
-7. Now run the install script.
+7. Edit the nova_settings file with the OAT server IP address.
+
+8. Now run the install script.
  # ./setup
 
-8. Now log into the Horizon dashboard. You should be able to see these changes:
+9. Now log into the Horizon dashboard. You should be able to see these changes:
 * XXXXXXX
