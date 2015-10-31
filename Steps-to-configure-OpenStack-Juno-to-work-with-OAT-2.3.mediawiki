@@ -2,34 +2,34 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
 
 ==Prerequisites ==
 
-1. Have an OpenStack environment setup ready, with at least 2 compute nodes and with the Horizon dashboard installed.
+Have an OpenStack environment setup ready, with at least 2 compute nodes and with the Horizon dashboard installed.
 
-2. Have an OAT appraiser service ready on a server and add at least two compute nodes as trusted hosts. '''Note:''' These compute nodes should be the same used in the step 1.
-
-3. Copy from the OAT Server into the OpenStack controller node this file '$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz'. 
- scp <server ip>:$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz .
+Have an OAT appraiser service ready on a server and add at least two compute nodes as trusted hosts. '''Note:''' These compute nodes should be the same used in the step 1.
 
 ==Steps ==
-4. Login as a root into the OpenStack controller node.
+1. Copy from the OAT Server into the OpenStack controller node this file '$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz'. 
+ scp <server ip>:$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz .
 
-5. Run the next command:
+2. Login as a root into the OpenStack controller node.
+
+3. Run the next command:
  # openssl s_client -connect 10.1.70.164:8181 | tee /etc/nova/ssl.crt
 
-6. Make the install script copied in step 3 executable.
+4. Make the install script copied in step 3 executable.
  # chmod +x juno-oat-openstack-exensions-release.tgz
 
-7. Extract the package using tar xvzf.
+5. Extract the package using tar xvzf.
  # tar xvzf "juno-oat-openstack-exensions-release.tgz"
 
-8. Go into the tidrectory that was just created
+6. Go into the tidrectory that was just created
  # cd juno-oat-openstack-exensions-release
 
-9. Remove Ubuntu OpenStack Themes.
+7. Remove Ubuntu OpenStack Themes.
  # apt-get remove --purge openstack-dashboard-ubuntu-theme
 '''Note:''' Before applying the patch, please update nova_settings and horizon_settings files to change the Attestation server IP. This IP should be the one of the OAT server.
 
-10. Now run the install script.
+8. Now run the install script.
  # ./setup
 
-11. Now log into the Horizon dashboard. You should be able to see these changes:
+9. Now log into the Horizon dashboard. You should be able to see these changes:
 * XXXXXXX
