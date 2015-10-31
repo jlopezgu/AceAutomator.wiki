@@ -7,10 +7,10 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
 * Have an OAT appraiser service ready on a server and add at least two compute nodes as trusted hosts. '''Note:''' These compute nodes should be the same used in the step 1.
 
 ==Steps ==
-1. Copy from the OAT Server into the OpenStack controller node this file '$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz'. 
- scp <server ip>:$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz .
+1. Login as a root into the OpenStack controller node.
 
-2. Login as a root into the OpenStack controller node.
+2. Copy from the OAT Server into the OpenStack controller node this file '$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz'. 
+ scp <server ip>:$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz .
 
 3. Run the next command:
  # openssl s_client -connect 10.1.70.164:8181 | tee /etc/nova/ssl.crt
