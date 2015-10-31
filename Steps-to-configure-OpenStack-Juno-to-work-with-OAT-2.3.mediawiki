@@ -13,7 +13,7 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
  scp <OAT server ip>:$HOME/OpenAttestation/deploy/extras/juno-oat-openstack-exensions-release.tgz .
 
 3. Run the next command:
- # openssl s_client -connect <>OAT server ip:8181 | tee /etc/nova/ssl.crt
+ # openssl s_client -connect <OAT server ip>:8181 | tee /etc/nova/ssl.crt
 
 4. Make the install script copied in step 3 executable.
  # chmod +x juno-oat-openstack-exensions-release.tgz
