@@ -283,7 +283,7 @@ Compress a new zip package with the updated TPM password
  # mv clientfiles.zip ../
 
 On the client side, 
-If the tagent's already installed, remove the current installation by 
+If the tagent's already installed, remove the current installation by executing the following commands
  # service tagent uninstall
 Install the tagent on the client
  # ./ TrustAgentLinuxInstaller-2.3.bin
