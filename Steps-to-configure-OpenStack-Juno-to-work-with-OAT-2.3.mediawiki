@@ -22,7 +22,7 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
 5. Go into the directory that was just created.
  # cd juno-oat-openstack-exensions-release
 
-6. Remove Ubuntu OpenStack Themes if they are still present.
+6. Remove the Ubuntu OpenStack themes if they are still present.
  # apt-get remove --purge openstack-dashboard-ubuntu-theme
 '''Note:''' Before applying the patch, please update nova_settings and horizon_settings files to change the Attestation server IP. This IP should be the one of the OAT server.
 
