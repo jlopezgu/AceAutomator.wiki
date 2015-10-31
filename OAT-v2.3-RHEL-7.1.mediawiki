@@ -284,7 +284,7 @@ Install the trust agent on the client.
 You will also need to modify the "tpa.sh" script with your new TPM password. 
 
  # sed -i 's/export TPM_OWNER_SECRET=1111111111111111111111111111111111111111/export TPM_OWNER_SECRET=<replace with your new TPM password>/g' /var/tpa/tpa.sh 
-'''Note:''' if you change the TPM password for a second time be sure you use the current TPM password instead of "1111111111111111111111111111111111111111".
+'''Note:''' If you continue changing the TPM password be sure you use the current TPM password instead of "1111111111111111111111111111111111111111".
 
 ==Asset Tag Client Installation ==
 The asset Tag Management service leverages Intel TXT-enabled processors to securely write Administrator-defined descriptors to the hardware. These values can be made visible in the datacenter by using Open Attestation server. 
