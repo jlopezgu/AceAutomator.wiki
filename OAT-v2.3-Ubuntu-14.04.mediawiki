@@ -253,7 +253,7 @@ In case you want to try Citrix Xen, you need to install XenServer to make it wor
  # ./install.sh
 
 ==How to Reset the Client TPM Password==
-Before to reset the password on the client is necessary to change the TPM password on the server side this will allow you to keep working with your server once the TPM password on the client side is changed.
+Before to reset the password on the client is necessary to change the TPM password on the server side, this will allow the client to keep working with the server once the TPM password on the client side is changed.
 
 ===Server side ===
 The TPM password has to be modified for the change.
