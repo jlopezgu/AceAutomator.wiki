@@ -258,7 +258,7 @@ Before to reset the password on the client is necessary to change the TPM passwo
 ===Server side ===
 The TPM password has to be modified for the change.
 Reset the password in /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties.
- # sed -i 's/TpmOwnerAuth =1111111111111111111111111111111111111111/TpmOwnerAuth =<replace with your new TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
+ # sed -i 's/TpmOwnerAuth = 1111111111111111111111111111111111111111/TpmOwnerAuth = <replace with your new TPM password>/g' /etc/intel/cloudsecurity/clientfiles/hisprovisioner.properties
 
 Back up the original zip package.
 
