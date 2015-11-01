@@ -33,18 +33,18 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
  # ./setup
 
 10. Now log into the Horizon dashboard. You should be able to see these changes:
-*Admin Tab --> Hypervisors View
+*Admin Tab -> Hypervisors View
 **A new Geo/Asset Tag column showing a Trust and an Asset Tags icons
-*Admin Tab --> Instances View
+*Admin Tab -> Instances View
 **A new Tag Policies column showing a Trust and an Asset Tags icons
-*Admin Tab --> Images
+*Admin Tab -> Images
 **A new Tag policies column showing a Trust and an Asset Tags icons
-*Admin Tab --> Images --> Edit
+*Admin Tab -> Images --> Edit
 **Two new Trust Policy options
 **Drop Down menues if the Trust and Location option is checked
 
-*Project Tab --> Images --> Edit
+*Project Tab -> Images --> Edit
 **Two new Trust Policy options
 **Drop Down menues if the Trust and Location option is checked
-*Project Tab --> Instances
+*Project Tab -> Instances
 **A new Tag Policies column showing a Trust and an Asset Tags icons
