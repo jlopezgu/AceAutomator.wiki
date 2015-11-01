@@ -39,11 +39,11 @@ The integration between OpenStack Juno and OAT 2.3 has been tested using an Open
 **A new Tag Policies column showing a Trust and an Asset Tags icons
 *Admin Tab -> Images
 **A new Tag policies column showing a Trust and an Asset Tags icons
-*Admin Tab -> Images --> Edit
+*Admin Tab -> Images -> Edit
 **Two new Trust Policy options
 **Drop Down menues if the Trust and Location option is checked
 
-*Project Tab -> Images --> Edit
+*Project Tab -> Images -> Edit
 **Two new Trust Policy options
 **Drop Down menues if the Trust and Location option is checked
 *Project Tab -> Instances
