@@ -38,7 +38,7 @@ Besides, you need also to restart the tomcat.
 
 13. With the SAML additions to OAT, the application can randomly generate a “java heap space error” as shown below:
 
-Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "ContainerBackgroundProcessor[StandardEngine[Catalina]]"
+ Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "ContainerBackgroundProcessor[StandardEngine[Catalina]]"
 Sep 28, 2015 2:45:28 PM com.sun.jersey.spi.container.ContainerResponse mapMappableContainerException
 SEVERE: The exception contained within MappableContainerException could not be mapped to a response, re-throwing to the HTTP container
 java.lang.OutOfMemoryError: Java heap space
