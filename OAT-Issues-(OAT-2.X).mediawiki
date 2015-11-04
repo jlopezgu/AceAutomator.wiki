@@ -43,7 +43,7 @@ Besides, you need also to restart the tomcat.
  SEVERE: The exception contained within MappableContainerException could not be mapped to a response, re-throwing   to the HTTP container
  java.lang.OutOfMemoryError: Java heap space
 
-To fix the above issue increase the heap space used in tomcat to 1024, below is an example in Ubuntu 14.04:
+To fix the above issue increase the heap space used in tomcat to 1GB, below is an example in Ubuntu 14.04:
 # nano /etc/default/tomcat7
 # Look for JAVA_OPTS variable and set Xmx value to  “-Xmx1024m” and save the file
 # Restart tomcat server
