@@ -107,6 +107,9 @@ Client system must have TPM 1.2 compliant device with driver installed.
 ** Trusted Execution Technology (TXT).
 * Save changes and exit.
 
+To find detailed instructions of how to enable TXT in a specific platform as manual or automated process follow this link: <br/>
+[http://www.intel.com/content/www/us/en/architecture-and-technology/trusted-execution-technology/activating-intel-txt.html Activating Intel® Trusted Execution Technology]
+
 === Install Required Packages ===
 Install packages listed below:
  # yum install java-1.7.0-openjdk
