@@ -88,9 +88,6 @@ Install packages listed below:
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_rhel.sh --mysql <passwd> --ip <IP of Server>
 
-===Increase Heap Space ===
-TBD
-
 ==Attestation Client Installation ==
 In order to work with OAT client, you need to install the required packages in RHEL 7.1: java platform,  performance tools, virtualization client, virtualization hipervisor, virtualization tools, compatibility libraries, development tools and security tools. You must also have enabled TPM/TXT in BIOS. Below is an example to enable Intel TXT/TPM. 
 
