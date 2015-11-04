@@ -35,3 +35,14 @@ Besides, you need also to restart the tomcat.
 12. In case you have issues installing trousers and get the next error "/usr/bin/dpkg returned an error code (1)" you will need to manually take ownership of /dev/tpm0 using the following commands:
  # sudo chown tss /dev/tpm0
  # sudo chgrp tss /dev/tpm0
+
+13. With the SAML additions to OAT it seems that the application can randomly generate a “java heap space error” as the shown below:
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "ContainerBackgroundProcessor[StandardEngine[Catalina]]"
+Sep 28, 2015 2:45:28 PM com.sun.jersey.spi.container.ContainerResponse mapMappableContainerException
+SEVERE: The exception contained within MappableContainerException could not be mapped to a response, re-throwing to the HTTP container
+java.lang.OutOfMemoryError: Java heap space
+To fix the above issue increase the heap space used in tomcat to 1024, below is an example in Ubuntu 14.04:
+# nano /etc/default/tomcat7
+# Look for JAVA_OPTS variable and set Xmx value to  “-Xmx1024m” and save the file
+# Restart tomcat server
