@@ -76,14 +76,6 @@ Install packages listed below:
  # cd $HOME/OpenAttestation/deploy
  # bash deploy_ubuntu.sh --mysql <passwd> --ip <IP of Server>
 
-===Increase Heap Space ===
-You need to increase the memory heap space to avoid one of the known issues, in order to change the java heap space follow these instructions:
-Edit the tomcat7 file.
- # nano /etc/default/tomcat7
-Look for JAVA_OPTS variable and set Xmx value to  '-Xmx1024m' and save the file.
-Restart tomcat serve:
- # service tomcat7 restart
-
 ==Attestation Client Installation ==
 In order to work with OAT client must have enabled TPM/TXT in BIOS. Below is an example to enable Intel TXT/TPM: 
 
@@ -103,6 +95,8 @@ Client system must have TPM 1.2 compliant device with driver installed.
 ** Trusted Execution Technology (TXT).
 * Save changes and exit.
 
+To find detailed instructions of how to enable TXT in a specific platform as manual or automated process follow the next link: 
+[http://www.intel.com/content/www/us/en/architecture-and-technology/trusted-execution-technology/activating-intel-txt.html Link]
 ===Install Required Packages ===
 Install packages listed below: 
  # apt-get install openjdk-7-jdk
